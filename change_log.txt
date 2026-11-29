@@ -6,6 +6,12 @@ reasons are in AGENTS.md (Log section); history before 14 November 2026 is in
 AGENTS.md and docs/AGENTS_OLD.bak.
 
 
+29 November 2026 (version 0.2.7, rebuilt into dist/)
+----------------------------------------------------
+- Rust updated from 1.100.0 to 1.100.1 (rustup update stable, replaces the old toolchain in place). No source change.
+- Rebuilt with build.sh; 116 tests pass. src-tauri/target pruned from 4.2 GB to 1.3 GB (stale 1.100.0 and test build folders only).
+- Hidden-screen checks first blocked by a missing ImageMagick import, then run: 26 of 26 and jobs_page 36 of 36 pass on 1.100.1 (see docs/apt_imagemagick_incident_2026-11-29.md).
+
 18 November 2026 (version 0.2.7, built into dist/)
 ----------------------------------------------------
 - src-tauri/target pruned from 4.6 GB to 1.3 GB (stale build folders only; dependencies kept; dist/ untouched).

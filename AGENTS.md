@@ -565,3 +565,12 @@ Each was recorded when found; items 1 to 6 led to the rules near the top of this
 - Backup after: `backup/rust_template_0.2.7.zip` (verified).
 - `src-tauri/target`: 2.2 GB (over 2 GB; prune offered to Kim).
 
+
+### 29 November 2026: Rust 1.100.1 (Claude)
+- Kim asked to update to Rust 1.100.1 (released 25 November) and prune old build output once it works. Backup first: `backup/rust_template_pre_1.100.1_2026-11-29.zip` (verified; excludes target, backup, dist, .git).
+- `rustup update stable`: rustc and cargo 1.100.1 replaced 1.100.0 in place (still one toolchain, no `rust-toolchain.toml`). No source, `Cargo.toml` or `Cargo.lock` change.
+- Built with `build.sh` (3 min 6 s, clean compile): no warnings seen in the output tail. `dist/rust-scaffold` 9,013,776 bytes, `cmp` identical to `target/release`; `dist/rust-scaffold.previous` is the 1.100.0 build (9,010,184 bytes). Tests: 116 pass, 2 ignored (live tests), same as before.
+- Prune (documented method): 610 live and 1,109 stale `release/build` folders; stale ones deleted, `target` 4.2 GB to 1.3 GB. Re-run of the build recompiled only `rust-scaffold` (56 s) and the binary is unchanged.
+- README and `requirements.txt` now say 1.100.1.
+- NOT done: hidden-screen checks (`xvfb_check.sh`) refused to start: "Missing tool: import" (ImageMagick not installed on this machine now; cause unknown, xdotool, Xvfb and dbus-daemon are present). So the new binary has not been launched by any check; app, Jobs page and Kim's `./run.sh` not tested on 1.100.1.
+- Follow-up, same day: the cause of the missing `import` is now known. ImageMagick was removed on purpose on 26 November (apt history: `apt remove imagemagick ...`, Requested-By mummy), not by a fault. It was reinstalled today at Kim's request from 10 checksum-verified .deb files fetched from mirror.ox.ac.uk, because Ubuntu's own servers are unreachable from this machine (cause unknown). With `import` back, `xvfb_check.sh` against the 1.100.1 `dist/rust-scaffold`: isolation, smoke, settings_files, errors_badge, menu_layout 26 of 26; jobs_page 36 of 36. Full report: `docs/apt_imagemagick_incident_2026-11-29.md`.

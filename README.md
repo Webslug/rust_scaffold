@@ -186,7 +186,7 @@ libraries. You do not need Node.js, npm or the Tauri CLI. The full list is in
 
 Built and tested on 16 November 2026 with:
 
-- Rust (rustc) 1.100.0, Cargo 1.100.0, rustup 1.29.3, stable channel
+- Rust (rustc) 1.100.1, Cargo 1.100.1, rustup 1.29.3, stable channel
 - Tauri 2.12.5, tauri-build 2.7.4 (wry 0.57.2, tao 0.37.2, tray-icon 0.25.1)
 - serde 1.0.229, serde_json 1.0.151
 - tokio 1.53.1 (async, job queue), regex 1.13.1, time 0.3.55 (dates and
