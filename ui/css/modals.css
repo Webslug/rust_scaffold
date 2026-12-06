@@ -1,0 +1,178 @@
+/* ==========================================================================
+   Modals and side panels (Bootstrap modal and offcanvas), Modal page.
+   Flat like the rest of the app: depth comes from the backdrop and a
+   border, never a shadow (bootstrap-flat.css switches Bootstrap's off).
+   The native window is transparent outside .app-window's rounded edge, and
+   Bootstrap places backdrops and side panels against the whole native
+   window, so anything that touches a window edge takes --window-radius on
+   those corners (0 when maximised or with square corners).
+   ========================================================================== */
+
+.modal {
+  --bs-modal-bg: var(--modal-bg);
+  --bs-modal-color: var(--text);
+  --bs-modal-border-width: var(--modal-bevel-width);
+  --bs-modal-border-radius: var(--radius-lg);
+  --bs-modal-inner-border-radius: calc(var(--radius-lg) - var(--modal-bevel-width));
+  --bs-modal-header-border-color: var(--border);
+  --bs-modal-footer-border-color: var(--border);
+}
+
+/* Bevelled edge: light top and left, dark bottom and right. */
+.modal-content {
+  border-color: var(--modal-bevel-light) var(--modal-bevel-dark) var(--modal-bevel-dark) var(--modal-bevel-light);
+}
+
+.modal-backdrop {
+  --bs-backdrop-bg: var(--modal-backdrop-bg);
+  --bs-backdrop-opacity: var(--modal-backdrop-opacity);
+  border-radius: var(--window-radius);
+}
+
+/* Bootstrap gives the side panel backdrop fixed values, not variables. */
+.offcanvas-backdrop {
+  background-color: var(--modal-backdrop-bg);
+  border-radius: var(--window-radius);
+}
+
+.offcanvas-backdrop.show {
+  opacity: var(--modal-backdrop-opacity);
+}
+
+.modal-title,
+.offcanvas-title {
+  font-family: var(--font-heading);
+  font-weight: 600;
+}
+
+.modal-body,
+.offcanvas-body {
+  color: var(--text-muted);
+}
+
+.modal-body h3,
+.offcanvas-body h3 {
+  color: var(--text);
+}
+
+.modal .btn-close,
+.offcanvas .btn-close {
+  filter: var(--dark-icon-filter);
+}
+
+/* Full screen: the whole window, so its corners follow the window's. */
+.modal-fullscreen .modal-content {
+  border-radius: var(--window-radius);
+}
+
+/* ---- side panels ---- */
+.offcanvas {
+  --bs-offcanvas-bg: var(--modal-bg);
+  --bs-offcanvas-color: var(--text);
+  --bs-offcanvas-border-color: var(--border-strong);
+  --bs-offcanvas-width: var(--modal-sidebar-width);
+  --bs-offcanvas-height: var(--modal-sheet-height);
+}
+
+.offcanvas-header {
+  border-bottom: 1px solid var(--border);
+}
+
+.offcanvas.offcanvas-start {
+  border-top-left-radius: var(--window-radius);
+  border-bottom-left-radius: var(--window-radius);
+}
+
+.offcanvas.offcanvas-end {
+  border-top-right-radius: var(--window-radius);
+  border-bottom-right-radius: var(--window-radius);
+}
+
+.offcanvas.offcanvas-top {
+  border-top-left-radius: var(--window-radius);
+  border-top-right-radius: var(--window-radius);
+}
+
+.offcanvas.offcanvas-bottom {
+  border-bottom-left-radius: var(--window-radius);
+  border-bottom-right-radius: var(--window-radius);
+}
+
+/* ---- the Modal page: one card per demo ---- */
+.modal-intro {
+  margin-bottom: var(--space-4);
+  color: var(--text-muted);
+}
+
+.modal-intro h2 {
+  color: var(--text);
+}
+
+.modal-demos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--modal-demo-min), 1fr));
+  gap: var(--space-3);
+}
+
+.modal-demos .card-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.modal-demos .card-text {
+  flex: 1 1 auto;
+  margin-bottom: 0;
+}
+
+.modal-demo-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* What a demo sent back (confirm, form, wizard). */
+.modal-demo-result {
+  min-height: 1.5rem;
+  margin: 0;
+  color: var(--accent-text);
+  font-size: 0.875rem;
+}
+
+.modal-demo-result:empty::before {
+  content: "\00a0";
+}
+
+/* Wizard progress: which step is showing. */
+.modal-steps {
+  display: flex;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+
+.modal-steps li {
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+}
+
+.modal-steps li.active {
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.modal-side-nav .list-group-item {
+  background-color: transparent;
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.modal-side-nav .list-group-item.active {
+  background-color: var(--accent-soft);
+  color: var(--accent-text);
+  border-color: var(--border);
+}

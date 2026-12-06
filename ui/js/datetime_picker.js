@@ -192,15 +192,18 @@
     close();
   }, true);
 
+  // Capture phase, and stopped there: inside a modal, Escape closes only the
+  // picker, not the modal (Bootstrap listens on the modal element).
   document.addEventListener("keydown", function (e) {
     if (box && e.key === "Escape") {
       e.preventDefault();
+      e.stopPropagation();
       var target = input;
       close();
       returning = target;
       target.focus();
     }
-  });
+  }, true);
 
   window.addEventListener("resize", close);
 })();

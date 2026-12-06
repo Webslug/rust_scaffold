@@ -3,7 +3,7 @@
 # folder recreated. Uses the dirs crate path (no override), under the
 # scratch XDG_CONFIG_HOME. Sourced by tools/xvfb_check.sh.
 # options.json is only read when the Options tab opens, so the check opens
-# it with Alt+8 (the default keys.json binding).
+# it with Alt+O (the default keys.json binding).
 
 for f in config options search keys; do
     echo '{"from":"exe"}' >"$BIN_DIR/$f.json"
@@ -24,7 +24,7 @@ head -c $((64 * 1024 + 1)) /dev/zero | tr '\0' ' ' >"$SETTINGS/keys.json"
 head -c $((1024 * 1024 + 1)) /dev/zero | tr '\0' ' ' >"$SETTINGS/options.json"
 app_start xdg
 expect "options.json not touched before the Options tab opens" test ! -e "$SETTINGS/options.json.corrupt"
-key alt+8
+key alt+o
 sleep 1
 shot options_recreated
 for pair in config.json:$((5 * 1024 * 1024 + 1)) search.json:$((1024 * 1024 + 1)) keys.json:$((64 * 1024 + 1)) options.json:$((1024 * 1024 + 1)); do

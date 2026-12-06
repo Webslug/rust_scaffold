@@ -4,8 +4,7 @@
    with outlines (accessibility.css), so the vendor shadows are switched off
    here instead of editing bootstrap.min.css. Component variables are reset on
    the class that defines them; literal shadows use Bootstrap's own selectors,
-   which win here on source order. Our own shadows (light themes) come from
-   the --shadow-* tokens in variables.css and are unaffected. */
+   which win here on source order. The app paints no shadows of its own. */
 
 :root,
 [data-bs-theme] {
@@ -68,4 +67,24 @@
 
 .form-range:focus::-moz-range-thumb {
   box-shadow: none;
+}
+
+/* Instant feedback. Bootstrap fades colours for 150 ms on press, hover and
+   drag; each frame of the fade is a repaint (see --transition-fast in
+   variables.css). Our own rules for .btn, .form-control, .form-select and
+   the tab links already use --transition-fast. Opening and moving
+   transitions (collapse, accordion chevron, modal, offcanvas) are kept. */
+.form-check-input,
+.form-switch .form-check-input,
+.nav-link,
+.accordion-button {
+  transition: none;
+}
+
+.form-range::-webkit-slider-thumb {
+  transition: none;
+}
+
+.form-range::-moz-range-thumb {
+  transition: none;
 }

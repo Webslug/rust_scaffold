@@ -27,10 +27,15 @@ libayatana-appindicator3-dev   # tray icon (runtime: libayatana-appindicator3-1)
 # Running a built binary needs only the runtime libraries:
 #   libwebkit2gtk-4.1-0, libgtk-3-0, libayatana-appindicator3-1
 #
-# Optional on X11: picom (or any compositor). Without one the transparent
-# rounded corners render black. run.sh starts picom if it is installed.
+# Required on X11 for the transparent rounded corners:
+picom                     # compositor; without one the corners show black.
+#                         # run.sh starts it before the app:
+#                         #   picom --config ~/.config/picom/picom.conf --backend glx
+#                         # Not needed on Wayland (the desktop composites).
 
 # ---- Windows 10 and 11 (not tested on this project) ----
 # Microsoft C++ Build Tools    # "Desktop development with C++" workload
 # Rust, MSVC toolchain         # stable-x86_64-pc-windows-msvc, via rustup-init.exe
 # Microsoft Edge WebView2      # preinstalled on Windows 11 and current Windows 10
+# No compositor to install: Windows' Desktop Window Manager is always on, so
+# the transparent rounded corners need nothing extra. picom is Linux only.

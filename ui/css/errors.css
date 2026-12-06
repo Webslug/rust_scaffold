@@ -58,7 +58,9 @@
   white-space: nowrap;
 }
 
-.errors-table .errors-message {
+/* .app-content raises this above window.css's nowrap rule for every table
+   cell, which otherwise wins and makes the table scroll sideways. */
+.app-content .errors-table .errors-message {
   min-width: 16rem;
   white-space: pre-wrap;
   overflow-wrap: anywhere;

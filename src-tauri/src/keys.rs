@@ -222,7 +222,9 @@ mod tests {
     fn default_file_is_valid() {
         let (bindings, skipped) = parse(DEFAULT_KEYS).unwrap();
         assert!(skipped.is_empty(), "{skipped:?}");
-        assert_eq!(bindings.len(), 12);
+        assert_eq!(bindings.len(), 13);
+        assert!(bindings.iter().any(|b| b.key == "Alt+O" && b.action == "page:options"));
+        assert!(bindings.iter().any(|b| b.key == "Alt+H" && b.action == "page:help"));
         assert!(bindings.iter().any(|b| b.key == "/" && b.action == "focus-search"));
         assert!(!bindings.iter().any(|b| b.key == "F1"), "Kim asked for no F1 by default");
     }
@@ -234,6 +236,7 @@ mod tests {
         assert_eq!(normalise_key("ctrl+k").unwrap(), "Ctrl+K");
         assert_eq!(normalise_key("shift+alt+control+p").unwrap(), "Ctrl+Alt+Shift+P");
         assert_eq!(normalise_key("Alt+1").unwrap(), "Alt+1");
+        assert_eq!(normalise_key("alt+o").unwrap(), "Alt+O");
         assert_eq!(normalise_key("escape").unwrap(), "Escape");
         assert_eq!(normalise_key("Shift+f5").unwrap(), "Shift+F5");
         assert_eq!(normalise_key("+").unwrap(), "+");
@@ -276,13 +279,13 @@ mod tests {
         let reply = load(path.clone());
         assert_eq!(reply.status, FileStatus::Created);
         assert_eq!(fs::read_to_string(&path).unwrap(), DEFAULT_KEYS);
-        assert_eq!(reply.bindings.len(), 12);
+        assert_eq!(reply.bindings.len(), 13);
 
         let path = temp_path("big");
         fs::write(&path, vec![b' '; MAX_KEYS_BYTES as usize + 1]).unwrap();
         let reply = load(path.clone());
         assert_eq!(reply.status, FileStatus::Recreated);
-        assert_eq!(reply.bindings.len(), 12);
+        assert_eq!(reply.bindings.len(), 13);
         assert_eq!(fs::read_to_string(&path).unwrap(), DEFAULT_KEYS);
         assert_eq!(load(path).status, FileStatus::Ok);
 

@@ -17,12 +17,25 @@ if [ ! -x "$BIN" ]; then
   exit 1
 fi
 
-# On X11 the transparent rounded corners need a compositor.
-if [ "${XDG_SESSION_TYPE:-}" = "x11" ] && command -v picom >/dev/null && ! pgrep -x picom >/dev/null; then
-  echo "Starting picom compositor for window transparency..."
-  picom --backend glx >/dev/null 2>&1 &
-  disown
-  sleep 1
+# On X11 the transparent rounded corners need a compositor; without one they
+# show black. Start picom before the app if it is not already running.
+# setsid gives picom its own session, so it keeps running when this terminal
+# closes (it is the desktop's compositor, shared by every window).
+# Wayland desktops and Windows composite by themselves and need no picom.
+PICOM_CONF="$HOME/.config/picom/picom.conf"
+if [ "${XDG_SESSION_TYPE:-}" = "x11" ] && ! pgrep -x picom >/dev/null; then
+  if command -v picom >/dev/null; then
+    echo "Starting picom compositor for window transparency..."
+    if [ -f "$PICOM_CONF" ]; then
+      setsid picom --config "$PICOM_CONF" --backend glx >/dev/null 2>&1 &
+    else
+      setsid picom --backend glx >/dev/null 2>&1 &
+    fi
+    sleep 1
+    pgrep -x picom >/dev/null || echo "picom did not start; the window corners will show black." >&2
+  else
+    echo "picom is not installed (sudo apt install picom); the window corners will show black." >&2
+  fi
 fi
 
 # Start the app detached from the terminal with its output discarded, then

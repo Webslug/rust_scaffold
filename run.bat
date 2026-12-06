@@ -41,6 +41,10 @@ if not exist "%BIN%" (
   exit /b 1
 )
 
+rem No compositor to start here: Windows composites every window itself
+rem (Desktop Window Manager, always on since Windows 8), so the transparent
+rem rounded corners work without picom, which is a Linux X11 program only.
+
 rem start returns at once; the app runs on after this window closes.
 start "" "%BIN%"
 endlocal

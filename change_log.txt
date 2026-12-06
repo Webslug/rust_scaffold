@@ -6,6 +6,25 @@ reasons are in AGENTS.md (Log section); history before 14 November 2026 is in
 AGENTS.md and docs/AGENTS_OLD.bak.
 
 
+6 December 2026 (version 0.2.8, built into dist/)
+--------------------------------------------------
+- Version 0.2.8, with a Help change log entry.
+- Modals have a bevelled edge: a light top and left border and a dark bottom and right border (borders only, no shadow).
+- Fixed: the Errors table scrolled sideways instead of wrapping long messages (window.css's nowrap rule for table cells won over errors.css).
+- Tidy for cloning: removed four style sheets nothing loaded (bootstrap-bridge.css, containers.css, dialogs.css, icons.css) and three hidden-screen checks for the removed Jobs 1.0 (schedules_page, results_notify, pipeline). docs/usage.md: the Jobs section rewritten for Triggers, Schedules and Actions.
+- theme_shots.sh photographs several pages per theme in one start; all ten pages checked by eye in all 14 themes.
+- Black window corners on Kim's desktop, first diagnosis (no compositor) was incomplete: Kim's screenshot showed black corners while picom was running. Water Tracker's clean corners come from picom rounding that one window (transparent: false in its tauri.conf.json; picom.conf rounds only "Water Tracker"), not from transparency. New check transparency.sh: under picom on the hidden screen (software rendering) Rust Scaffold's corners are fully transparent. Main suspect now WebKit's DMA-BUF GPU renderer, switched on by gpu.rs on Kim's machine; awaiting Kim's test with WEBKIT_DISABLE_DMABUF_RENDERER=1.
+- run.sh now starts picom with Kim's config before the app (picom --config ~/.config/picom/picom.conf --backend glx, under setsid so it survives the terminal closing) and warns if picom is missing or fails. picom is listed as required on X11 in requirements.txt. run.bat explains that Windows needs no compositor (its Desktop Window Manager is always on).
+- RESOLVED: the black corners were no compositor running. Hardware acceleration off made no difference (GPU theory wrong); the window is 32-bit ARGB; picom was not running and the app had been started without run.sh. Starting picom with the app open made the corners transparent at once.
+- src-tauri/target pruned from 2.2 GB to 1.3 GB (254 stale build folders); the rebuild recompiled only rust-scaffold and matches dist/ byte for byte.
+- Faster feedback on the light themes: buttons, tabs, form boxes, switches and sliders no longer fade their colours (120 to 150 ms); they change at once. Measured on the hidden screen: Aero Blue used about twice the paint CPU of Racing Green while dragging a slider and pressing a button; after the change they are level. Opening and closing motion is unchanged.
+- New Modal page (Alt+6) with twelve examples: centred, three sizes, long content, must answer, confirm delete, a form, full window, two steps, left, right and bottom side panels, and a panel without backdrop. Flat, no shadows, themed; backdrops and panels follow the window's rounded corners.
+- Shortcut keys: Alt+6 Modal, Alt+7 Jobs, Alt+8 Errors, Alt+O Options, Alt+H Help. Page keys do nothing while a dark backdrop covers the page.
+- Fixed: accordion chevrons were nearly invisible on Materia and Sketchy (white on white).
+- Fixed: Escape in the date and time picker would also have closed a modal around it.
+- Kim's keys.json and search.json (identical to the old defaults) backed up to backup/ and deleted, so the app recreates them with the new keys and the Modal search entries.
+- New checks: tools/checks/modals_page.sh (27 assertions), paint_cost.sh (measures paint CPU per theme), theme_shots.sh (one page in every theme).
+
 29 November 2026 (version 0.2.7, rebuilt into dist/)
 ----------------------------------------------------
 - Rust updated from 1.100.0 to 1.100.1 (rustup update stable, replaces the old toolchain in place). No source change.

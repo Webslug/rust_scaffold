@@ -88,8 +88,12 @@
 
   /* Shadow */
 
-  /* Motion */
-  --transition-fast: 120ms ease;
+  /* Motion. --transition-fast is the feedback on press, hover and drag; it is
+     0 because every frame of a colour fade repaints the control, and on the
+     translucent themes the gradient behind it too (6 December 2026: about
+     half the web process CPU time on Aero Blue while dragging a slider and
+     pressing a button). --transition is for opening and moving things. */
+  --transition-fast: 0ms linear;
   --transition: 200ms ease;
 
   /* Accessibility: text size steps (root font-size, so every rem scales)
@@ -842,6 +846,55 @@
 [data-theme="rose"]         { --window-bg-top: #30131d; --window-bg-bottom: #150a0d; }
 [data-theme="vapor"]        { --window-bg-top: #3b1569; --window-bg-bottom: #1a0933; }
 [data-theme="quartz"]       { --window-bg-top: #24618a; --window-bg-bottom: #4a2a6e; }
+
+/* Maximised: square corners. Backdrops and side panels (modals.css) use the
+   same token, so they follow the window shape. */
+html.maximized {
+  --window-radius: 0px;
+}
+
+/* Bootstrap's accordion chevron and close icon are black SVGs. Dark themes
+   turn them light with this filter; the four light themes keep them dark. */
+:root {
+  --dark-icon-filter: invert(1) grayscale(1) brightness(1.8);
+}
+
+[data-theme="aero-blue"],
+[data-theme="baby-pink"],
+[data-theme="materia"],
+[data-theme="sketchy"] {
+  --dark-icon-filter: none;
+}
+
+/* Modals and side panels (css/modals.css). --modal-bg is solid: the glass
+   themes' raised surface is translucent and would show the dark backdrop
+   through it, so those three use the flattened colours from the
+   high-contrast block above. */
+:root {
+  --modal-bg: var(--surface-raised);
+  --modal-backdrop-bg: #000000;
+  --modal-backdrop-opacity: 0.5;
+  --modal-sidebar-width: 22rem;
+  --modal-sheet-height: 16rem;
+  --modal-demo-min: 16rem;
+  /* Bevel: a lit top-left edge and a shaded bottom-right edge, drawn with
+     borders (no shadow, so no extra paint cost). */
+  --modal-bevel-width: 2px;
+  --modal-bevel-light: rgba(255, 255, 255, 0.28);
+  --modal-bevel-dark: rgba(0, 0, 0, 0.55);
+}
+
+[data-theme="aero-blue"],
+[data-theme="baby-pink"],
+[data-theme="materia"],
+[data-theme="sketchy"] {
+  --modal-bevel-light: #ffffff;
+  --modal-bevel-dark: rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="aero-blue"] { --modal-bg: #f8fcfe; }
+[data-theme="baby-pink"] { --modal-bg: #fff9fc; }
+[data-theme="quartz"]    { --modal-bg: #2d2361; }
 
 /* Options tab control widths (options.json "size") */
 :root {

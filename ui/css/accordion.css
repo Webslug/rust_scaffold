@@ -21,15 +21,10 @@
   background-color: var(--accent-soft);
   color: var(--accent-text);
 }
+/* Bootstrap's chevron is dark; --dark-icon-filter lightens it on the dark
+   themes only (variables.css). */
 .accordion-custom .accordion-button::after {
-  filter: invert(1) grayscale(1) brightness(1.8);
-}
-
-/* Light themes: Bootstrap's chevron is already dark — see the matching
-   note on .btn-close in dialogs.css. */
-[data-theme="aero-blue"] .accordion-custom .accordion-button::after,
-[data-theme="baby-pink"] .accordion-custom .accordion-button::after {
-  filter: none;
+  filter: var(--dark-icon-filter);
 }
 
 .accordion-custom .accordion-body {

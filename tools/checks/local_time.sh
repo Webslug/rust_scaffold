@@ -14,9 +14,9 @@ mkdir -p "$SETTINGS"
 head -c $((1024 * 1024 + 1)) /dev/zero | tr '\0' ' ' >"$SETTINGS/options.json"
 app_start
 sleep 2
-key alt+8
+key alt+o
 sleep 1
-key alt+7
+key alt+8
 sleep 1
 shot local_time_errors
 app_stop

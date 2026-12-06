@@ -61,6 +61,9 @@
           <button type="button" class="nav-link" id="tab-charts" data-bs-toggle="tab" data-bs-target="#page-charts" role="tab" aria-controls="page-charts" aria-selected="false"><i class="bi bi-bar-chart-line"></i><span class="tab-label">Charts</span></button>
         </li>
         <li class="nav-item" role="presentation">
+          <button type="button" class="nav-link" id="tab-modal" data-bs-toggle="tab" data-bs-target="#page-modal" role="tab" aria-controls="page-modal" aria-selected="false"><i class="bi bi-window-stack"></i><span class="tab-label">Modal</span></button>
+        </li>
+        <li class="nav-item" role="presentation">
           <button type="button" class="nav-link" id="tab-jobs" data-bs-toggle="tab" data-bs-target="#page-jobs" role="tab" aria-controls="page-jobs" aria-selected="false"><i class="bi bi-list-task"></i><span class="tab-label">Jobs</span></button>
         </li>
         <li class="nav-item" role="presentation">
@@ -346,6 +349,103 @@
                 <p class="chart-status" role="status" aria-live="polite"></p>
                 <div class="chart" data-chart="pie" aria-label="Customer segments. Use arrow keys to inspect values, or show the table."></div>
                 <div class="chart-table-wrap" hidden></div>
+              </div>
+            </section>
+          </div>
+        </div>
+        <div class="tab-pane" id="page-modal" role="tabpanel" aria-labelledby="tab-modal" tabindex="0">
+          <div class="modal-intro">
+            <h2 class="h5 mb-1">Modals and side panels</h2>
+            <p class="mb-0">Bootstrap modals and offcanvas panels in the app's themes. Each card opens one example.</p>
+          </div>
+          <div class="modal-demos">
+            <section class="card card-custom" id="modal-demo-basic" aria-labelledby="modal-demo-basic-title">
+              <div class="card-header"><h2 class="h6 card-header-title mb-0" id="modal-demo-basic-title"><i class="bi bi-window me-2" aria-hidden="true"></i>Centred modal</h2></div>
+              <div class="card-body">
+                <p class="card-text">A short message in the middle of the window. Closes with the X, the Close button, Escape or a click on the dark backdrop.</p>
+                <div class="modal-demo-buttons"><button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modal-basic">Open</button></div>
+              </div>
+            </section>
+            <section class="card card-custom" id="modal-demo-sizes" aria-labelledby="modal-demo-sizes-title">
+              <div class="card-header"><h2 class="h6 card-header-title mb-0" id="modal-demo-sizes-title"><i class="bi bi-arrows-angle-expand me-2" aria-hidden="true"></i>Sizes</h2></div>
+              <div class="card-body">
+                <p class="card-text">Bootstrap's small, large and extra large widths. In a narrow window each one takes the full width.</p>
+                <div class="modal-demo-buttons"><button type="button" class="btn btn-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#modal-small">Small</button><button type="button" class="btn btn-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#modal-large">Large</button><button type="button" class="btn btn-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#modal-xlarge">Extra large</button></div>
+              </div>
+            </section>
+            <section class="card card-custom" id="modal-demo-scroll" aria-labelledby="modal-demo-scroll-title">
+              <div class="card-header"><h2 class="h6 card-header-title mb-0" id="modal-demo-scroll-title"><i class="bi bi-text-paragraph me-2" aria-hidden="true"></i>Long content</h2></div>
+              <div class="card-body">
+                <p class="card-text">The title and buttons stay in place while the text between them scrolls.</p>
+                <div class="modal-demo-buttons"><button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modal-scroll">Open</button></div>
+              </div>
+            </section>
+            <section class="card card-custom" id="modal-demo-static" aria-labelledby="modal-demo-static-title">
+              <div class="card-header"><h2 class="h6 card-header-title mb-0" id="modal-demo-static-title"><i class="bi bi-lock me-2" aria-hidden="true"></i>Must answer</h2></div>
+              <div class="card-body">
+                <p class="card-text">A static backdrop: a click outside and Escape do nothing, so the only way out is the button.</p>
+                <div class="modal-demo-buttons"><button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modal-static">Open</button></div>
+              </div>
+            </section>
+            <section class="card card-custom" id="modal-demo-confirm" aria-labelledby="modal-demo-confirm-title">
+              <div class="card-header"><h2 class="h6 card-header-title mb-0" id="modal-demo-confirm-title"><i class="bi bi-trash me-2" aria-hidden="true"></i>Confirm delete</h2></div>
+              <div class="card-body">
+                <p class="card-text">Asks before doing something that cannot be undone. The answer is shown below.</p>
+                <div class="modal-demo-buttons"><button type="button" class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#modal-confirm">Delete the example</button></div>
+                <p id="modal-confirm-result" class="modal-demo-result" role="status" aria-live="polite"></p>
+              </div>
+            </section>
+            <section class="card card-custom" id="modal-demo-form" aria-labelledby="modal-demo-form-title">
+              <div class="card-header"><h2 class="h6 card-header-title mb-0" id="modal-demo-form-title"><i class="bi bi-ui-checks me-2" aria-hidden="true"></i>Form</h2></div>
+              <div class="card-body">
+                <p class="card-text">Text, email, a themed select list, the date and time picker, a slider, a switch and radio buttons. Name and email are checked before Save closes it.</p>
+                <div class="modal-demo-buttons"><button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modal-form">Open the form</button></div>
+                <p id="modal-form-result" class="modal-demo-result" role="status" aria-live="polite"></p>
+              </div>
+            </section>
+            <section class="card card-custom" id="modal-demo-fullscreen" aria-labelledby="modal-demo-fullscreen-title">
+              <div class="card-header"><h2 class="h6 card-header-title mb-0" id="modal-demo-fullscreen-title"><i class="bi bi-fullscreen me-2" aria-hidden="true"></i>Full window</h2></div>
+              <div class="card-body">
+                <p class="card-text">Covers the whole window, for a task that needs all the space.</p>
+                <div class="modal-demo-buttons"><button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modal-fullscreen">Open</button></div>
+              </div>
+            </section>
+            <section class="card card-custom" id="modal-demo-wizard" aria-labelledby="modal-demo-wizard-title">
+              <div class="card-header"><h2 class="h6 card-header-title mb-0" id="modal-demo-wizard-title"><i class="bi bi-signpost-2 me-2" aria-hidden="true"></i>Two steps</h2></div>
+              <div class="card-body">
+                <p class="card-text">One modal hands over to the next: choose a plan, then confirm it. Back returns to the first step.</p>
+                <div class="modal-demo-buttons"><button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modal-wizard-1">Start</button></div>
+                <p id="modal-wizard-result" class="modal-demo-result" role="status" aria-live="polite"></p>
+              </div>
+            </section>
+            <section class="card card-custom" id="modal-demo-left" aria-labelledby="modal-demo-left-title">
+              <div class="card-header"><h2 class="h6 card-header-title mb-0" id="modal-demo-left-title"><i class="bi bi-layout-sidebar me-2" aria-hidden="true"></i>Left side panel</h2></div>
+              <div class="card-body">
+                <p class="card-text">Slides in from the left with a list of places, like a menu on a phone.</p>
+                <div class="modal-demo-buttons"><button type="button" class="btn btn-primary btn-sm" data-bs-toggle="offcanvas" data-bs-target="#side-left">Open</button></div>
+                <p id="side-left-result" class="modal-demo-result" role="status" aria-live="polite"></p>
+              </div>
+            </section>
+            <section class="card card-custom" id="modal-demo-right" aria-labelledby="modal-demo-right-title">
+              <div class="card-header"><h2 class="h6 card-header-title mb-0" id="modal-demo-right-title"><i class="bi bi-layout-sidebar-reverse me-2" aria-hidden="true"></i>Right side panel</h2></div>
+              <div class="card-body">
+                <p class="card-text">Slides in from the right with filters. Apply shows the choice below.</p>
+                <div class="modal-demo-buttons"><button type="button" class="btn btn-primary btn-sm" data-bs-toggle="offcanvas" data-bs-target="#side-right">Open</button></div>
+                <p id="side-right-result" class="modal-demo-result" role="status" aria-live="polite"></p>
+              </div>
+            </section>
+            <section class="card card-custom" id="modal-demo-bottom" aria-labelledby="modal-demo-bottom-title">
+              <div class="card-header"><h2 class="h6 card-header-title mb-0" id="modal-demo-bottom-title"><i class="bi bi-layout-text-window-reverse me-2" aria-hidden="true"></i>Bottom sheet</h2></div>
+              <div class="card-body">
+                <p class="card-text">Rises from the bottom edge with a list of notifications.</p>
+                <div class="modal-demo-buttons"><button type="button" class="btn btn-primary btn-sm" data-bs-toggle="offcanvas" data-bs-target="#side-bottom">Open</button></div>
+              </div>
+            </section>
+            <section class="card card-custom" id="modal-demo-noback" aria-labelledby="modal-demo-noback-title">
+              <div class="card-header"><h2 class="h6 card-header-title mb-0" id="modal-demo-noback-title"><i class="bi bi-layout-sidebar-inset me-2" aria-hidden="true"></i>Panel without backdrop</h2></div>
+              <div class="card-body">
+                <p class="card-text">Opens with no dark backdrop, so the page behind still scrolls and can be clicked. Close it with its X or Escape.</p>
+                <div class="modal-demo-buttons"><button type="button" class="btn btn-primary btn-sm" data-bs-toggle="offcanvas" data-bs-target="#side-noback">Open</button></div>
               </div>
             </section>
           </div>
@@ -792,6 +892,8 @@
                 <dl class="help-list">
                   <dt>Moving between pages</dt>
                   <dd>Choose a page from the menu. On the Options tab, Menu layout switches between tabs across the top (Horizontal) and a menu down the left side (Vertical). In the vertical menu, the button at the top left contracts the menu to icons and expands it again. The app remembers your choice.</dd>
+                  <dt>Modal</dt>
+                  <dd>The Modal page shows Bootstrap modals (pop-up windows) and side panels in the app's themes: centred, three sizes, long content, one you must answer, a delete confirmation, a form, full window, two steps, panels from the left, right and bottom, and a panel without a backdrop. Escape, the X or a click on the dark backdrop closes most of them. While a backdrop covers the page, the page shortcut keys do nothing.</dd>
                   <dt>Jobs</dt>
                   <dd>The Jobs page opens on the Overview: every trigger, schedule and action in three sections you can reorder by dragging, with sorting, a filter, 30 rows a page, a summary on hover, and buttons to switch everything on or off, delete everything or restore the demonstration entries; click a row to open it. Triggers watch a value on a web page (by id or class, as text or a number) or on this computer (CPU, memory, disk, graphics card memory, a file) and start their actions when it changes or goes above, below or equal to a value you set, once each time that becomes true. Schedules start their actions at set times: once, every so often, daily, weekly or monthly. Actions do the work: a notification, a command, an AI prompt, or managing the jobs and the app itself; when one succeeds it can start more. Notifications and prompts can quote the reading with {value.text} or {value.number}, the reading before with {previous.text}, and what the action before printed with {output}. Fire now, Run now and Run start things at once, so nothing needs waiting for. Running now lists what is running, with Kill. Ctrl+K finds any trigger, schedule or action by name. Everything is kept in jobs.json in the settings folder.</dd>
                   <dt>Errors</dt>
@@ -835,6 +937,7 @@
               <div class="card-header"><h2 class="h6 card-header-title mb-0" id="help-changelog-title"><i class="bi bi-journal-text me-2" aria-hidden="true"></i>Change log</h2></div>
               <div class="card-body">
                 <ul class="help-changelog">
+                  <li><strong>0.2.8, 6 December 2026.</strong> New Modal page (Alt+6) with twelve examples of pop-up windows and side panels: centred, small, large and extra large, long content that scrolls, one you must answer, a delete confirmation, a form with checked fields, full window, two steps, and panels from the left, right and bottom, one without a backdrop. They are flat with a bevelled edge, follow the theme and the window's rounded corners, and the page shortcut keys do nothing while one covers the page. New shortcut keys: Alt+O opens Options and Alt+H opens Help; Jobs is now Alt+7 and Errors Alt+8. Buttons, tabs, switches and sliders respond at once instead of fading over 120 to 150 ms, which made the light themes about twice as costly to repaint; light and dark themes now feel the same. Fixed: accordion arrows were almost invisible on Materia and Sketchy; the Errors table scrolled sideways instead of wrapping long messages; Escape in the date picker would also have closed a pop-up around it. Unused style sheets removed.</li>
                   <li><strong>0.2.7, 18 November 2026.</strong> Click a row in the Triggers, Schedules or Actions list (or press Enter on it) to edit that entry. "Is above" and "is below" are only offered when the value is a number. Each computer watch (CPU, memory, disk, graphics card memory, file) explains what it reads, with an example. The page no longer jumps when a job starts or ends: Running now sits below the lists. Two more demonstration triggers read the USD price and the token from bitmods.com/probe. The project states the Rust version it needs (1.100).</li>
                   <li><strong>0.2.6, 16 November 2026.</strong> Jobs rebuilt as Triggers, Schedules and Actions. Triggers watch a value on a web page (by id or class, as text or a number; HTTPS now built in) or on this computer (CPU load, memory, disk space, graphics card memory, a file or its permissions) and start their actions when it changes or goes above, below or equal to a value you set, once each time. Schedules start actions once, every so often, daily, weekly or monthly. Actions show a notification, run a command, ask an AI, switch an entry on or off, fire a trigger, delay a schedule, change a count, delete an entry, write to the log, clear the Errors list, or show, hide, quit or restart the app, and can start more actions in a chain. Fire now, Run now and Run test everything without waiting. The page opens on an Overview with sorting, a filter, hover summaries and buttons to switch everything on or off; Ctrl+K finds any job by name; Running now shows what runs, with Kill. Everything is kept in jobs.json and survives a restart. Select lists and a new date and time picker follow the theme's colours.</li>
                   <li><strong>0.2.5, 15 November 2026.</strong> The Jobs page has schedules and rules. Schedules run a job once, every so often, daily, weekly or monthly, with run limits, end dates, retries and catch-up; rules start, turn on or turn off a schedule when another ends a given way, a number of times in a row. Two job kinds: Command (a bash script in any folder) and AI prompt (Claude Code, Codex, GrokBuild, or a local Ollama or llama.cpp server). A job started by a rule is given the result of the job before it ({previous_output} in a prompt, $PREVIOUS_OUTPUT in a script), so jobs form pipelines. Inspect shows what a job printed or answered. The Ollama model list leaves out image models. Pause everything stops all schedules and rules. The counting demo is gone. Later the same day: a script can report its own result (label, value such as a percentage, message) by writing JSON to $JOB_RESULT, and progress to $JOB_PROGRESS; rules can test a value (above, below, equals) or react only when the output changed; a new Notification job shows a desktop notification; prompts and notifications can quote the earlier result ({previous_value.percent}, {previous_message}), so an AI can react to a job's outcome. Errors and warnings are kept in errors.jsonl and still listed after a restart.</li>
@@ -880,6 +983,353 @@
     </main>
   </div>
 
+  <div class="modal fade" id="modal-basic" tabindex="-1" aria-labelledby="modal-basic-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="modal-basic-title">Centred modal</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+          <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-primary" data-bs-dismiss="modal">OK</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal fade" id="modal-small" tabindex="-1" aria-labelledby="modal-small-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="modal-small-title">Small</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary" data-bs-dismiss="modal">OK</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal fade" id="modal-large" tabindex="-1" aria-labelledby="modal-large-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="modal-large-title">Large</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+          <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary" data-bs-dismiss="modal">OK</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal fade" id="modal-xlarge" tabindex="-1" aria-labelledby="modal-xlarge-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="modal-xlarge-title">Extra large</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+          <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+          <p>Curabitur pretium tincidunt lacus. Nulla gravida orci a odio. Nullam varius, turpis et commodo pharetra, est eros bibendum elit, nec luctus magna felis sollicitudin mauris.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary" data-bs-dismiss="modal">OK</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal fade" id="modal-scroll" tabindex="-1" aria-labelledby="modal-scroll-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="modal-scroll-title">Long content</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+          <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+          <p>Curabitur pretium tincidunt lacus. Nulla gravida orci a odio. Nullam varius, turpis et commodo pharetra, est eros bibendum elit, nec luctus magna felis sollicitudin mauris.</p>
+          <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+          <p>Curabitur pretium tincidunt lacus. Nulla gravida orci a odio. Nullam varius, turpis et commodo pharetra, est eros bibendum elit, nec luctus magna felis sollicitudin mauris. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+          <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+          <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+          <p>Curabitur pretium tincidunt lacus. Nulla gravida orci a odio. Nullam varius, turpis et commodo pharetra, est eros bibendum elit, nec luctus magna felis sollicitudin mauris.</p>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+          <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+          <p>Curabitur pretium tincidunt lacus. Nulla gravida orci a odio. Nullam varius, turpis et commodo pharetra, est eros bibendum elit, nec luctus magna felis sollicitudin mauris.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary" data-bs-dismiss="modal">OK</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal fade" id="modal-static" tabindex="-1" aria-labelledby="modal-static-title" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="modal-static-title">Please read this</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+          <p>A click outside or Escape will not close this window. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary" data-bs-dismiss="modal">I understand</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal fade" id="modal-confirm" tabindex="-1" aria-labelledby="modal-confirm-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="modal-confirm-title">Delete the example?</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p>This cannot be undone. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-modal-choice="Cancelled">Cancel</button>
+          <button type="button" class="btn btn-danger" data-bs-dismiss="modal" data-modal-choice="Deleted">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal fade" id="modal-form" tabindex="-1" aria-labelledby="modal-form-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="modal-form-title">Form</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="modal-form-fields" novalidate>
+            <div class="mb-3">
+              <label for="mf-name" class="form-label">Name</label>
+              <input type="text" class="form-control" id="mf-name" required autocomplete="off">
+              <div class="invalid-feedback">Please enter a name.</div>
+            </div>
+            <div class="mb-3">
+              <label for="mf-email" class="form-label">Email</label>
+              <input type="email" class="form-control" id="mf-email" required autocomplete="off" placeholder="name@example.com">
+              <div class="invalid-feedback">Please enter an email address.</div>
+            </div>
+            <div class="mb-3">
+              <label for="mf-colour" class="form-label">Favourite colour</label>
+              <select class="form-select" id="mf-colour">
+                <option value="Red">Red</option>
+                <option value="Green" selected>Green</option>
+                <option value="Blue">Blue</option>
+                <option value="Gold">Gold</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="mf-when" class="form-label">Appointment</label>
+              <input type="text" class="form-control" id="mf-when" data-picker="datetime" placeholder="2026-12-24 10:00" autocomplete="off">
+            </div>
+            <div class="mb-3">
+              <label for="mf-volume" class="form-label">Volume: <span id="mf-volume-value">50</span></label>
+              <input type="range" class="form-range" id="mf-volume" min="0" max="100" step="5" value="50">
+            </div>
+            <div class="form-check form-switch mb-3">
+              <input class="form-check-input" type="checkbox" role="switch" id="mf-news" checked>
+              <label class="form-check-label" for="mf-news">Send me the newsletter</label>
+            </div>
+            <fieldset>
+              <legend class="form-label fs-6">Contact by</legend>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="mf-contact" id="mf-contact-email" value="email" checked>
+                <label class="form-check-label" for="mf-contact-email">Email</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="mf-contact" id="mf-contact-phone" value="phone">
+                <label class="form-check-label" for="mf-contact-phone">Phone</label>
+              </div>
+            </fieldset>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary" form="modal-form-fields">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal fade" id="modal-fullscreen" tabindex="-1" aria-labelledby="modal-fullscreen-title" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="modal-fullscreen-title">Full window</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="container-fluid">
+            <div class="row g-3">
+              <div class="col-md-8">
+                <h3 class="h6">Overview</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+                <p>Curabitur pretium tincidunt lacus. Nulla gravida orci a odio. Nullam varius, turpis et commodo pharetra, est eros bibendum elit, nec luctus magna felis sollicitudin mauris.</p>
+              </div>
+              <div class="col-md-4">
+                <h3 class="h6">Details</h3>
+                <ul class="list-group modal-side-nav">
+                  <li class="list-group-item">Status: lorem</li>
+                  <li class="list-group-item">Owner: ipsum</li>
+                  <li class="list-group-item">Due: 24 December</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal fade" id="modal-wizard-1" tabindex="-1" aria-labelledby="modal-wizard-1-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="modal-wizard-1-title">Step 1 of 2</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <ol class="modal-steps" aria-label="Steps"><li class="active" aria-current="step">1. Choose</li><li>2. Confirm</li></ol>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+          <fieldset>
+            <legend class="form-label fs-6">Plan</legend>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="wizard-plan" id="wizard-plan-basic" value="Basic" checked>
+              <label class="form-check-label" for="wizard-plan-basic">Basic</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="wizard-plan" id="wizard-plan-plus" value="Plus">
+              <label class="form-check-label" for="wizard-plan-plus">Plus</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="wizard-plan" id="wizard-plan-pro" value="Pro">
+              <label class="form-check-label" for="wizard-plan-pro">Pro</label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary" data-bs-target="#modal-wizard-2" data-bs-toggle="modal">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal fade" id="modal-wizard-2" tabindex="-1" aria-labelledby="modal-wizard-2-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="modal-wizard-2-title">Step 2 of 2</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <ol class="modal-steps" aria-label="Steps"><li>1. Choose</li><li class="active" aria-current="step">2. Confirm</li></ol>
+          <p>You chose the <strong id="wizard-chosen">Basic</strong> plan. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-target="#modal-wizard-1" data-bs-toggle="modal">Back</button>
+          <button type="button" class="btn btn-primary" id="wizard-finish">Finish</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="offcanvas offcanvas-start" tabindex="-1" id="side-left" aria-labelledby="side-left-title">
+    <div class="offcanvas-header">
+      <h2 class="offcanvas-title h5" id="side-left-title">Places</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div class="list-group modal-side-nav" id="side-left-nav">
+        <button type="button" class="list-group-item list-group-item-action active" aria-current="true">Home</button>
+        <button type="button" class="list-group-item list-group-item-action">Projects</button>
+        <button type="button" class="list-group-item list-group-item-action">Reports</button>
+        <button type="button" class="list-group-item list-group-item-action">Settings</button>
+      </div>
+      <p class="mt-3">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+    </div>
+  </div>
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="side-right" aria-labelledby="side-right-title">
+    <div class="offcanvas-header">
+      <h2 class="offcanvas-title h5" id="side-right-title">Filters</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <form id="side-right-filters">
+        <fieldset class="mb-3">
+          <legend class="form-label fs-6">Show</legend>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="sf-open" value="open" checked>
+            <label class="form-check-label" for="sf-open">Open</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="sf-closed" value="closed">
+            <label class="form-check-label" for="sf-closed">Closed</label>
+          </div>
+        </fieldset>
+        <div class="mb-3">
+          <label for="sf-sort" class="form-label">Sort by</label>
+          <select class="form-select" id="sf-sort">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="name">Name</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label for="sf-limit" class="form-label">At most: <span id="sf-limit-value">20</span></label>
+          <input type="range" class="form-range" id="sf-limit" min="5" max="100" step="5" value="20">
+        </div>
+        <button type="submit" class="btn btn-primary">Apply</button>
+      </form>
+    </div>
+  </div>
+  <div class="offcanvas offcanvas-bottom" tabindex="-1" id="side-bottom" aria-labelledby="side-bottom-title">
+    <div class="offcanvas-header">
+      <h2 class="offcanvas-title h5" id="side-bottom-title">Notifications</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <ul class="list-group modal-side-nav">
+        <li class="list-group-item"><i class="bi bi-check-circle me-2" aria-hidden="true"></i>Lorem ipsum finished.</li>
+        <li class="list-group-item"><i class="bi bi-exclamation-triangle me-2" aria-hidden="true"></i>Dolor sit amet needs attention.</li>
+        <li class="list-group-item"><i class="bi bi-info-circle me-2" aria-hidden="true"></i>Consectetur adipiscing elit started.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="offcanvas offcanvas-start" tabindex="-1" id="side-noback" aria-labelledby="side-noback-title" data-bs-scroll="true" data-bs-backdrop="false">
+    <div class="offcanvas-header">
+      <h2 class="offcanvas-title h5" id="side-noback-title">Without backdrop</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+      <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+    </div>
+  </div>
+
   <script src="js/errors.js"></script>
   <script src="js/bootstrap.bundle.min.js"></script>
   <script src="js/window.js"></script>
@@ -896,6 +1346,7 @@
   <script src="js/search.js"></script>
   <script src="js/help.js"></script>
   <script src="js/keys.js"></script>
+  <script src="js/modals.js"></script>
   <script src="js/job_forms.js"></script>
   <script src="js/jobs.js"></script>
   <script src="js/automation.js"></script>

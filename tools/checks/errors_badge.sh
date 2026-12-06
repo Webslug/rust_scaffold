@@ -13,10 +13,10 @@ head -c $((1024 * 1024 + 1)) /dev/zero | tr '\0' ' ' >"$SETTINGS/search.json"
 head -c $((64 * 1024 + 1)) /dev/zero | tr '\0' ' ' >"$SETTINGS/keys.json"
 head -c $((1024 * 1024 + 1)) /dev/zero | tr '\0' ' ' >"$SETTINGS/options.json"
 app_start
-key alt+8
+key alt+o
 sleep 1
 shot errors_badge
-key alt+7
+key alt+8
 sleep 1
 shot errors_page
 app_stop

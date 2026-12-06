@@ -59,8 +59,12 @@ core. The release binary is about 9 MB, well under the 50 MB target.
 - A Jobs page backed by a Tokio job queue in Rust: triggers that watch a web
   page or this computer, schedules, and actions (notifications, commands, AI
   prompts and more) that they start (see [Jobs](#jobs-triggers-schedules-and-actions)).
-- Shortcut keys set in `keys.json` (/ or Ctrl+K for search, Alt+1 to Alt+9
-  for the pages), with a cheat sheet on the Help page.
+- A Modal page with twelve examples of Bootstrap modals and side panels
+  (centred, sizes, scrolling, static, confirm, form, full window, two steps,
+  left, right and bottom panels), flat and themed like the rest of the app.
+- Shortcut keys set in `keys.json` (/ or Ctrl+K for search, Alt+1 to Alt+8
+  for the pages, Alt+O for Options, Alt+H for Help), with a cheat sheet on
+  the Help page.
 - Example of the interface calling a Rust command.
 - Bootstrap 5 and Bootstrap Icons, bundled locally. The app works offline.
 

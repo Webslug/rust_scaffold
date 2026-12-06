@@ -61,7 +61,7 @@ json_get() {
 }
 
 app_start
-key alt+6
+key alt+7
 sleep 2
 shot jobs_start
 
@@ -185,7 +185,7 @@ expect "the second click deleted the copy and nothing else" \
 # ---- 4. Everything is kept across a restart ------------------------------------
 app_stop
 app_start
-key alt+6
+key alt+7
 sleep 4
 shot after_restart
 expect "after a restart the trigger is still there and on" \

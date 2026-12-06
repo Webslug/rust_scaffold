@@ -64,7 +64,14 @@
 
   /* ---- actions. Each returns true when it did something. */
 
+  // A modal or side panel with a backdrop covers the page: page and search
+  // keys would act behind it, so only leave-field works then.
+  function covered() {
+    return Boolean(document.querySelector(".modal-backdrop, .offcanvas-backdrop"));
+  }
+
   function run(action, focused) {
+    if (action !== "leave-field" && covered()) { return false; }
     if (action === "focus-search") {
       return Boolean(window.AppSearch && window.AppSearch.open());
     }
