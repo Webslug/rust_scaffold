@@ -6,7 +6,8 @@
 
 <p align="center">
   A lean, reusable desktop application scaffold built with Rust and Tauri 2.<br>
-  Frameless, transparent, rounded window with 14 switchable themes, a tray icon and a saved settings file.
+  Frameless, transparent, rounded window with 14 switchable themes, a tray icon and a saved settings file.<br>
+  Version 0.2.8. Licensed under Apache 2.0.
 </p>
 
 ---
@@ -34,6 +35,9 @@ core. The release binary is about 9 MB, well under the 50 MB target.
   ring and reduced motion.
 - 14 themes, switched at runtime, each with its own subtle background gradient
   and bevelled buttons and containers. The theme and window size are saved.
+- Instant feedback: buttons, tabs, switches and sliders change the moment
+  you press or drag them (no colour fades), so light and dark themes feel
+  equally quick.
 - Tabs, searchable mock tables, sortable cards and expandable accordion panels.
   Drag-and-drop reordering works with mouse, pen and touch, and with the
   keyboard. The Cards tab has its own saved order and reset button. The order
@@ -61,7 +65,10 @@ core. The release binary is about 9 MB, well under the 50 MB target.
   prompts and more) that they start (see [Jobs](#jobs-triggers-schedules-and-actions)).
 - A Modal page with twelve examples of Bootstrap modals and side panels
   (centred, sizes, scrolling, static, confirm, form, full window, two steps,
-  left, right and bottom panels), flat and themed like the rest of the app.
+  left, right and bottom panels), themed like the rest of the app with a
+  bevelled edge drawn by borders, no shadows. Backdrops and side panels
+  follow the window's rounded corners, and the page shortcut keys pause
+  while one is open.
 - Shortcut keys set in `keys.json` (/ or Ctrl+K for search, Alt+1 to Alt+8
   for the pages, Alt+O for Options, Alt+H for Help), with a cheat sheet on
   the Help page.
@@ -129,8 +136,7 @@ and starts its actions, **Run now** starts a schedule's actions, and **Run**
 starts an action (with its trigger's latest reading). The page opens on an
 **Overview** of everything, with sorting, a filter, summaries on hover and
 buttons to switch everything on or off; Ctrl+K finds any entry by name, and
-**Running now** shows what is running, with Kill. How it works:
-[docs/usage.md](docs/usage.md).
+**Running now** shows what is running, with Kill.
 
 ### Compared with cron and Task Scheduler
 
@@ -178,7 +184,31 @@ WebKitGTK does not use the GPU on this driver by default.
   web-process CPU while scrolling and switching pages, and less scroll tearing.
   Not measured: drag and resize in GPU mode, and Windows.
 
-Details and the mode-setting steps: [docs/gpu_rendering.md](docs/gpu_rendering.md).
+## Transparent rounded corners on Linux: picom
+
+The window is a normal rectangle whose four corners are see-through pixels;
+the rounded shape is drawn inside it. On Linux with X11, see-through pixels
+only look see-through when a **compositor** is running: the program that
+blends every window onto the screen. Without one, X paints those corners
+black and the window looks square with black corners.
+
+[picom](https://github.com/yshui/picom) is a small, free compositor. A
+window manager such as Openbox only places windows; picom does the
+blending. `run.sh` starts it before the app whenever it is not already
+running:
+
+    picom --config ~/.config/picom/picom.conf --backend glx
+
+- Start the app with `./run.sh`. Starting `dist/rust-scaffold` directly
+  skips this, and if picom is not running the corners show black.
+- To have picom from login, add the command above to your desktop's
+  autostart (LXQt: Session Settings, Autostart).
+- `run.sh` starts picom with `setsid`, so it keeps running after the
+  terminal closes; it serves the whole desktop.
+- Not needed on Wayland, on desktops that composite by themselves (KDE
+  Plasma, GNOME, Xfce with compositing on; do not run picom there as well),
+  or on Windows, whose Desktop Window Manager is always on.
+- Check: `pgrep -x picom` prints a number when picom is running.
 
 ## Requirements
 
@@ -188,7 +218,7 @@ libraries. You do not need Node.js, npm or the Tauri CLI. The full list is in
 
 ### Versions used to build this release
 
-Built and tested on 16 November 2026 with:
+Built and tested on 6 December 2026 (version 0.2.8) with:
 
 - Rust (rustc) 1.100.1, Cargo 1.100.1, rustup 1.29.3, stable channel
 - Tauri 2.12.5, tauri-build 2.7.4 (wry 0.57.2, tao 0.37.2, tray-icon 0.25.1)
@@ -235,9 +265,13 @@ Tested on Ubuntu 22.04 with LXQt on X11.
        rustc --version
        cargo --version
 
-4. Optional: install a compositor for the transparent rounded corners on X11
-   (`sudo apt install picom`). Without one the corners render black. Wayland
-   compositors handle transparency themselves.
+4. On X11, install picom for the transparent rounded corners (see
+   [picom](#transparent-rounded-corners-on-linux-picom)):
+
+       sudo apt install picom
+
+   Without a compositor the corners show black. Wayland desktops do not
+   need it.
 
 ### Windows 10 and 11
 
@@ -256,6 +290,8 @@ Not tested on this project. These are the standard Tauri 2 steps.
        rustc --version
        cargo --version
 
+No compositor is needed on Windows: transparency works out of the box.
+
 ## Build and run
 
     ./build.sh        Linux: build the release executable only
@@ -263,19 +299,20 @@ Not tested on this project. These are the standard Tauri 2 steps.
     run.bat           Windows
 
 `build.sh` builds the release executable and copies it to `dist/`; it reports
-build failures and never launches anything. `run.sh` starts `dist/rust-scaffold`
-(`./run.sh --build` builds first). The first build downloads and compiles the dependencies and takes
+build failures and never launches anything. `run.sh` starts picom if it is
+needed and not running, then `dist/rust-scaffold` (`./run.sh --build` builds
+first). Always start the app with `run.sh` on Linux. The first build downloads and compiles the dependencies and takes
 a few minutes (about two on the test machine). Later builds are incremental
 and take about a minute.
 
-Or by hand:
+Or by hand (start picom first on X11):
 
     cd src-tauri
     cargo build --release
     ./target/release/rust-scaffold      (Linux)
 
-The app keeps `config.json`, `options.json` and `search.json` in the folder that holds the
-executable (`dist/` when started with `run.sh`), wherever it is started from.
+Settings are kept in the per-user settings folder, not beside the
+executable (see [Settings](#settings)).
 
 ## Settings
 
@@ -317,17 +354,19 @@ can also edit it by hand while the app is closed.
 
 `options.json`, also created on first run, decides which settings appear on
 the Options tab and how. `search.json` lists the places the menu search can
-find, and `keys.json` holds the shortcut keys. Every key is documented in
-[docs/usage.md](docs/usage.md).
+find, and `keys.json` holds the shortcut keys. `jobs.json` holds the
+triggers, schedules and actions.
 
 ## Project layout
 
     build.sh              build release executable only
-    run.sh, run.bat       launch from dist/ (--build builds first)
+    run.sh, run.bat       launch from dist/ (--build builds first); run.sh
+                          starts picom first on X11
     requirements.txt      system requirements
-    dist/                 built executable, with config.json, options.json and
-                          search.json (created beside it at first run)
-    docs/usage.md         how to use, change and reuse the scaffold
+    change_log.txt        short notes of every change, newest first
+    dist/                 the built executable (not in the repository)
+    tools/                hidden-screen test tool (xvfb_check.sh) and its
+                          checks (tools/checks/)
     ui/                   the interface (embedded in the binary at build time)
       index.html
       css/                Bootstrap, the theme tokens and window.css
@@ -348,15 +387,15 @@ find, and `keys.json` holds the shortcut keys. Every key is documented in
 ## Building a new app from this template
 
 This section is for the developer or AI assistant starting a new project from
-the scaffold. Most pages are demonstrations. Keep what the new app needs and
+the scaffold. Some pages are demonstrations. Keep what the new app needs and
 delete the rest.
 
 ### 1. Copy and rename
 
 Copy the folder without `src-tauri/target`, `dist/` and `backup/`. Rename the
-package, library, product name, identifier and window title; the exact files
-and fields are listed in [docs/usage.md](docs/usage.md) ("Use as a template
-for a new project"). Set `version` in `src-tauri/Cargo.toml` only;
+package, library, product name, identifier and window title (in
+`src-tauri/Cargo.toml`, `src-tauri/tauri.conf.json`, `APP_FOLDER` and
+`DIR_OVERRIDE` in `src-tauri/src/lib.rs`, and the title in `ui/index.html`). Set `version` in `src-tauri/Cargo.toml` only;
 `tauri.conf.json` has no version, so Tauri takes it from `Cargo.toml`.
 
 ### 2. Decide what stays
@@ -367,11 +406,14 @@ for a new project"). Set `version` in `src-tauri/Cargo.toml` only;
 | Menu (vertical or horizontal) and search | Keep | Navigation for every page |
 | Options tab | Keep | Settings screen driven by `options.json`. Holds the menu, title bar and accessibility settings |
 | Help tab | Keep, rewrite the text | Usage guide, change log, version, developer |
+| Errors tab | Keep | Live errors and warnings from Rust and JavaScript, kept across restarts |
+| Jobs tab | Keep | Triggers, schedules and actions for repeatable or one-off work at set times |
 | Dashboard | Demo | Example of calling a Rust command, and three drag-and-drop cards |
 | Panels | Demo | Drag-and-drop accordion whose open and closed state is saved |
 | Tables | Demo | Bootstrap tables with a live search box per table |
 | Cards | Demo | A second drag-and-drop card list with its own saved order |
 | Charts | Demo | Offline line, stacked bar, doughnut and pie charts with search, filter and table view |
+| Modal | Demo | Twelve modal and side panel examples; copy the one you need |
 
 ### 3. Remove a demo page
 
@@ -390,6 +432,9 @@ both in `ui/index.html`. Delete both, then:
   another page draws charts.
 - Dashboard: the Rust example and settings cards can go; `app.js` checks for
   them and reports messages in the warning banner instead.
+- Modal: also remove `<script src="js/modals.js">` and the modals at the end
+  of `ui/index.html` (after the `.app-window` element). Keep `css/modals.css`
+  if the new app uses any modal or side panel.
 - Keep `js/sortable.js` and `css/sortable.css` while any drag-and-drop list
   remains.
 
@@ -454,8 +499,10 @@ setting. Every other option on the tab works.
   made the maximised window lag; use borders and background tints for depth.
 - The interface is embedded at build time: any HTML, CSS or JavaScript change
   needs a rebuild (`./build.sh` or `./run.sh --build`).
-- `./build.sh` copies the result into `dist/`. Build experiments with
-  `cargo build --release` instead and run them from a separate folder.
+- `./build.sh` copies the result into `dist/` and keeps the build it
+  replaces as `dist/rust-scaffold.previous`. Use the same build command
+  every time: each different set of flags adds a full copy of the build to
+  `src-tauri/target`.
 - No inline `style=""` (the content security policy blocks it). Put styles in
   the matching file under `ui/css/`, using the tokens in `variables.css`.
 - Validate every new `config.json` key in `src-tauri/src/config.rs`.
@@ -468,14 +515,18 @@ setting. Every other option on the tab works.
   maximised window lag on the test machine. That test was made before GPU
   rendering was enabled and has not been repeated with it. The stylesheets use borders and background tints for depth instead;
   Bootstrap's built-in shadows are switched off in `ui/css/bootstrap-flat.css`.
-  See "No shadows or blur" in [docs/usage.md](docs/usage.md). Drag and resize
-  performance and Windows have not been remeasured.
+  Drag and resize performance and Windows have not been remeasured.
 - **Tray double-click** on Linux needs a panel with a StatusNotifier host
   (LXQt, KDE, and GNOME with an extension); the tray menu works everywhere.
-- **Transparency** needs a compositor on X11.
+- **Transparency** needs a compositor on X11: start the app with `run.sh`,
+  which starts picom (see [picom](#transparent-rounded-corners-on-linux-picom)).
 - **GPU rendering** is only enabled for the NVIDIA proprietary driver with
   kernel mode setting on; elsewhere the CPU path is used.
 - **Windows** support is written but has not been tested.
+
+## Licence
+
+Apache License 2.0.
 
 ## Credits
 
