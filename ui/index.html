@@ -80,6 +80,7 @@
 
       <div class="tab-content tab-content-custom">
         <div class="tab-pane active" id="page-dashboard" role="tabpanel" aria-labelledby="tab-dashboard" tabindex="0">
+          <section id="dashboard-pins" class="dashboard-pins" aria-label="Pinned"></section>
           <div class="sortable-list sortable-list-cards" data-sortable="dashboard-cards">
             <div class="card card-custom sortable-item" id="card-rust-example" data-sortable-id="rust-example">
               <div class="card-header">
@@ -454,6 +455,7 @@
           <div class="options-toolbar">
             <button type="button" id="btn-options-save" class="btn btn-primary btn-sm" disabled><i class="bi bi-check-lg me-1"></i>Save</button>
             <button type="button" id="btn-options-revert" class="btn btn-secondary btn-sm" disabled><i class="bi bi-arrow-counterclockwise me-1"></i>Revert</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-reset-sortable="options-groups"><i class="bi bi-arrow-down-up me-1"></i>Reset group order</button>
             <p id="options-status" class="options-status" role="status" aria-live="polite"></p>
           </div>
           <div id="options-problems" class="alert alert-warning d-none" role="alert"></div>
@@ -490,6 +492,7 @@
               <h2 class="accordion-header">
                 <span class="sort-handle" role="button" tabindex="0" aria-label="Reorder the Triggers section" title="Drag to reorder, or press Up and Down"><i class="bi bi-grip-vertical"></i></span>
                 <button type="button" class="accordion-button" data-bs-toggle="collapse" data-bs-target="#overview-triggers" aria-expanded="true" aria-controls="overview-triggers"><i class="bi bi-lightning-charge me-2" aria-hidden="true"></i>Triggers<span class="overview-count" id="overview-triggers-count"></span></button>
+                <button type="button" class="pin-toggle" data-pin-type="jobs-section" data-pin-ref="trigger" data-pin-name="Triggers"><i class="bi bi-pin-angle" aria-hidden="true"></i></button>
               </h2>
               <div id="overview-triggers" class="accordion-collapse collapse show" data-panel-id="jobs-overview-triggers">
                 <div class="accordion-body overview-body">
@@ -508,6 +511,7 @@
               <h2 class="accordion-header">
                 <span class="sort-handle" role="button" tabindex="0" aria-label="Reorder the Schedules section" title="Drag to reorder, or press Up and Down"><i class="bi bi-grip-vertical"></i></span>
                 <button type="button" class="accordion-button" data-bs-toggle="collapse" data-bs-target="#overview-schedules" aria-expanded="true" aria-controls="overview-schedules"><i class="bi bi-calendar-event me-2" aria-hidden="true"></i>Schedules<span class="overview-count" id="overview-schedules-count"></span></button>
+                <button type="button" class="pin-toggle" data-pin-type="jobs-section" data-pin-ref="schedule" data-pin-name="Schedules"><i class="bi bi-pin-angle" aria-hidden="true"></i></button>
               </h2>
               <div id="overview-schedules" class="accordion-collapse collapse show" data-panel-id="jobs-overview-schedules">
                 <div class="accordion-body overview-body">
@@ -526,6 +530,7 @@
               <h2 class="accordion-header">
                 <span class="sort-handle" role="button" tabindex="0" aria-label="Reorder the Actions section" title="Drag to reorder, or press Up and Down"><i class="bi bi-grip-vertical"></i></span>
                 <button type="button" class="accordion-button" data-bs-toggle="collapse" data-bs-target="#overview-actions" aria-expanded="true" aria-controls="overview-actions"><i class="bi bi-play-circle me-2" aria-hidden="true"></i>Actions<span class="overview-count" id="overview-actions-count"></span></button>
+                <button type="button" class="pin-toggle" data-pin-type="jobs-section" data-pin-ref="action" data-pin-name="Actions"><i class="bi bi-pin-angle" aria-hidden="true"></i></button>
               </h2>
               <div id="overview-actions" class="accordion-collapse collapse show" data-panel-id="jobs-overview-actions">
                 <div class="accordion-body overview-body">
@@ -550,7 +555,7 @@
               <button type="button" id="btn-trigger-new" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg me-1"></i>New trigger</button>
             </div>
             <div id="trigger-editor" class="card card-custom jobs-editor d-none">
-              <div class="card-header"><h2 class="h6 card-header-title mb-0" id="trigger-editor-title">New trigger</h2></div>
+              <div class="card-header pin-header"><h2 class="h6 card-header-title mb-0" id="trigger-editor-title">New trigger</h2><button type="button" class="pin-toggle d-none" id="trigger-editor-pin"><i class="bi bi-pin-angle" aria-hidden="true"></i></button></div>
               <div class="card-body">
                 <div class="jobs-fields">
                   <div>
@@ -698,7 +703,7 @@
               <button type="button" id="btn-schedule-new" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg me-1"></i>New schedule</button>
             </div>
             <div id="schedule-editor" class="card card-custom jobs-editor d-none">
-              <div class="card-header"><h2 class="h6 card-header-title mb-0" id="schedule-editor-title">New schedule</h2></div>
+              <div class="card-header pin-header"><h2 class="h6 card-header-title mb-0" id="schedule-editor-title">New schedule</h2><button type="button" class="pin-toggle d-none" id="schedule-editor-pin"><i class="bi bi-pin-angle" aria-hidden="true"></i></button></div>
               <div class="card-body">
                 <div class="jobs-fields">
                   <div>
@@ -804,7 +809,7 @@
 
           <!-- The action editor. It lives here and moves into a trigger or schedule editor when "New action" is pressed there. -->
           <div id="action-editor" class="card card-custom jobs-editor d-none">
-            <div class="card-header"><h2 class="h6 card-header-title mb-0" id="action-editor-title">New action</h2></div>
+            <div class="card-header pin-header"><h2 class="h6 card-header-title mb-0" id="action-editor-title">New action</h2><button type="button" class="pin-toggle d-none" id="action-editor-pin"><i class="bi bi-pin-angle" aria-hidden="true"></i></button></div>
             <div class="card-body">
               <div class="jobs-fields">
                 <div>
@@ -909,7 +914,9 @@
                   <dt>Panels and tables</dt>
                   <dd>Panels remember whether they are open or closed. Each table has its own search box that filters its rows as you type.</dd>
                   <dt>Options</dt>
-                  <dd>Change settings, then press Save. Revert puts back the values from before your changes.</dd>
+                  <dd>Change settings, then press Save. Revert puts back the values from before your changes. The groups open and close, and you can drag a group by its grip to reorder them; Reset group order puts them back.</dd>
+                  <dt>Pinning to the Dashboard</dt>
+                  <dd>Press the pin button at the right of an Options group to keep that group on the Dashboard. Controls on a pinned card save the moment you change them, with no Save button. Drag pinned cards by their grip to reorder them, and press the pin on a card to unpin it. Pins are kept in config.json.</dd>
                   <dt>Accessibility</dt>
                   <dd>The Options tab has Text size, High contrast, Larger click targets, Underline links, Strong focus ring and Reduce motion. Each one takes effect as soon as you press Save.</dd>
                   <dt>Tray icon</dt>
@@ -1343,6 +1350,7 @@
   <script src="js/theme.js"></script>
   <script src="js/app.js"></script>
   <script src="js/options.js"></script>
+  <script src="js/pins.js"></script>
   <script src="js/search.js"></script>
   <script src="js/help.js"></script>
   <script src="js/keys.js"></script>

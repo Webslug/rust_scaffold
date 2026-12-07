@@ -51,7 +51,12 @@ core. The release binary is about 9 MB, well under the 50 MB target.
   run and whenever it is missing. A file over 5 MiB is treated as corrupt,
   kept as `config.json.corrupt` and replaced with defaults; an invalid file is
   never overwritten.
-- An Options tab that edits settings in the app. Its controls (switches,
+- A Dashboard you shape yourself: pin any group from the Options tab and
+  its controls appear on the Dashboard, saving the moment they change.
+  Pinned cards drag to reorder; pins are kept in `config.json`. Pinning
+  jobs comes next.
+- An Options tab that edits settings in the app, in groups you can open,
+  close and drag into your own order. Its controls (switches,
   checkboxes, radio buttons, text boxes, number boxes, sliders, list groups,
   selects and buttons) are described in `options.json`, which you can edit
   without rebuilding. New settings need no Rust changes.

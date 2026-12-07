@@ -142,7 +142,7 @@ type_text 'echo waiting; sleep 60'
 key Tab Return                      # Enter in the folder box saves
 sleep 2
 shot action_saved
-click 809 435                       # Run "Wait a minute"
+click 840 436                       # Run "Wait a minute" (after the pin button)
 sleep 2
 shot running_now
 expect "Running now lists the command while it runs" \

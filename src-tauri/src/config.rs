@@ -23,6 +23,8 @@ const MAX_TRAY_LABEL_LEN: usize = 40;
 const MAX_EXTRAS: usize = 100;
 const MAX_EXTRA_KEY_LEN: usize = 40;
 const MAX_EXTRA_TEXT_LEN: usize = 4000;
+const MAX_PINS: usize = 30;
+const MAX_PIN_REF_LEN: usize = 200;
 /// Navigation layouts: a row of tabs, or a sidebar menu.
 pub const MENU_LAYOUTS: [&str; 2] = ["horizontal", "vertical"];
 /// Title bar scale in percent.
@@ -32,6 +34,21 @@ pub const TEXT_SIZES: [u32; 3] = [100, 115, 130];
 /// What a custom tray menu item may do. A fixed set on purpose: config.json
 /// must never be able to run arbitrary commands.
 pub const TRAY_ACTIONS: [&str; 4] = ["show", "hide", "toggle", "quit"];
+/// What can be pinned to the Dashboard: a group from the Options tab, one
+/// trigger, schedule or action from the Jobs tab, or a whole Jobs section
+/// ("trigger", "schedule" or "action").
+pub const PIN_TYPES: [&str; 3] = ["options-group", "job", "jobs-section"];
+
+/// One item pinned to the Dashboard, for example
+/// `{"type": "options-group", "ref": "Accessibility"}`. The Dashboard shows
+/// the pins in this order.
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Eq)]
+pub struct Pin {
+    #[serde(rename = "type")]
+    pub kind: String,
+    #[serde(rename = "ref")]
+    pub target: String,
+}
 
 /// One custom entry in the tray context menu.
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
@@ -95,6 +112,8 @@ pub struct Config {
     /// Only one running job may hold each resource a job kind names (for
     /// example "gpu"), so two model jobs never load at once. Others wait.
     pub job_resource_locks: bool,
+    /// Items pinned to the Dashboard, in the order shown there.
+    pub pins: Vec<Pin>,
     /// Settings defined only in options.json, unknown to this struct. Kept
     /// here so saving never drops them. Values are booleans, numbers or text.
     pub extras: BTreeMap<String, Value>,
@@ -126,6 +145,7 @@ impl Default for Config {
             error_log_max: crate::logging::DEFAULT_MAX_ENTRIES,
             job_concurrency: crate::jobs::DEFAULT_CONCURRENCY,
             job_resource_locks: true,
+            pins: Vec::new(),
             extras: BTreeMap::new(),
         }
     }
@@ -215,6 +235,22 @@ impl Config {
                 return Err(format!("invalid extra setting {key:?}"));
             }
         }
+        // Pins of an unknown type, with an empty, overlong or control
+        // character reference, or pinned twice are dropped, not refused, so
+        // one bad pin does not block saving; the list is capped.
+        let mut seen: Vec<Pin> = Vec::new();
+        self.pins.retain(|pin| {
+            let ok = PIN_TYPES.contains(&pin.kind.as_str())
+                && !pin.target.trim().is_empty()
+                && pin.target.chars().count() <= MAX_PIN_REF_LEN
+                && !pin.target.chars().any(char::is_control)
+                && !seen.contains(pin);
+            if ok {
+                seen.push(pin.clone());
+            }
+            ok
+        });
+        self.pins.truncate(MAX_PINS);
         // Choice settings fall back to their default instead of failing the
         // whole file, so one mistyped value does not block saving.
         let defaults = Config::default();
@@ -440,6 +476,36 @@ mod tests {
             reloaded.config,
             Config { theme: "vapor".into(), width: 200, height: 10_000, ..Config::default() }
         );
+    }
+
+    #[test]
+    fn pins_are_kept_in_order_and_bad_ones_dropped() {
+        let pin = |kind: &str, target: &str| Pin { kind: kind.into(), target: target.into() };
+        let mut cfg = Config::default();
+        cfg.pins = vec![
+            pin("job", "trigger:GBP price"),
+            pin("options-group", "Accessibility"),
+            pin("unknown", "x"),
+            pin("options-group", "  "),
+            pin("options-group", &"a".repeat(MAX_PIN_REF_LEN + 1)),
+            pin("options-group", "bad\nname"),
+            pin("options-group", "Accessibility"),
+        ];
+        let cfg = cfg.validate().unwrap();
+        assert_eq!(cfg.pins, vec![pin("job", "trigger:GBP price"), pin("options-group", "Accessibility")]);
+        let mut section = Config::default();
+        section.pins = vec![pin("jobs-section", "trigger")];
+        assert_eq!(section.validate().unwrap().pins, vec![pin("jobs-section", "trigger")]);
+
+        let mut many = Config::default();
+        many.pins = (0..MAX_PINS + 5).map(|i| pin("options-group", &format!("Group {i}"))).collect();
+        assert_eq!(many.validate().unwrap().pins.len(), MAX_PINS);
+
+        // JSON uses "type" and "ref"; an older file without pins loads with none.
+        let parsed: Config = serde_json::from_str(r#"{"pins":[{"type":"options-group","ref":"Window"}]}"#).unwrap();
+        assert_eq!(parsed.pins, vec![pin("options-group", "Window")]);
+        let old: Config = serde_json::from_str(r#"{"theme":"slate"}"#).unwrap();
+        assert!(old.pins.is_empty());
     }
 
     #[test]

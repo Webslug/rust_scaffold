@@ -3,7 +3,13 @@
    options.json is read again each time the tab opens, so edits to it show up
    without a rebuild. Changes are staged until Save; only changed keys are
    saved, through window.AppConfig in app.js. Opening the tab again discards
-   unsaved changes. */
+   unsaved changes.
+
+   The groups are an accordion: drag a group by its grip to reorder (saved
+   in config.order under "options-groups"), and open or close it (saved in
+   config.collapsed). The pin button on a group puts it on the Dashboard
+   (js/pins.js), where the same controls are drawn by drawGroup() below
+   and save at once instead of waiting for Save. */
 (function () {
   "use strict";
 
@@ -27,7 +33,7 @@
   var original = {};     // key -> value when the tab was drawn
   var draft = {};        // key -> value as currently edited
   var invalid = {};      // key -> true while its field holds a bad value
-  var setters = {};      // key -> function(value) that updates the control
+  var form = null;       // this page's form, see makeForm
   var busy = false;
 
   function same(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
@@ -100,23 +106,25 @@
     return "option-size-" + (spec.size || fallback);
   }
 
-  /* ---- one builder per control type. Each returns the row element and
-     registers a setter so Revert and Restore defaults can update it. */
+  /* ---- one builder per control type. Each adds its control to the row,
+     reports changes through form.change(key, value) (and form.bad(key,
+     true or false) for a number out of range), and registers a setter in
+     form.setters so Revert and Restore defaults can update it. */
 
-  function buildCheck(spec, id, row) {
+  function buildCheck(spec, id, row, form) {
     var wrap = el("div", spec.control === "switch" ? "form-check form-switch" : "form-check");
     var input = el("input", "form-check-input");
     input.type = "checkbox";
     input.id = id;
     if (spec.control === "switch") { input.setAttribute("role", "switch"); }
     input.disabled = spec.readonly;
-    input.addEventListener("change", function () { setDraft(spec.key, input.checked); });
+    input.addEventListener("change", function () { form.change(spec.key, input.checked); });
     var label = el("label", "form-check-label", spec.label);
     label.htmlFor = id;
     wrap.appendChild(input);
     wrap.appendChild(label);
     row.appendChild(wrap);
-    setters[spec.key] = function (v) { input.checked = v; };
+    form.setters[spec.key] = function (v) { input.checked = v; };
   }
 
   function addLabel(spec, id, row) {
@@ -125,7 +133,7 @@
     row.appendChild(label);
   }
 
-  function buildText(spec, id, row) {
+  function buildText(spec, id, row, form) {
     addLabel(spec, id, row);
     var multi = spec.control === "text";
     var input = el(multi ? "textarea" : "input", "form-control " + sizeClass(spec, multi ? "full" : "md"));
@@ -136,12 +144,12 @@
     if (spec.placeholder) { input.placeholder = spec.placeholder; }
     input.maxLength = 4000;
     input.autocomplete = "off";
-    input.addEventListener("input", function () { setDraft(spec.key, input.value); });
+    input.addEventListener("input", function () { form.change(spec.key, input.value); });
     row.appendChild(input);
-    setters[spec.key] = function (v) { input.value = v; };
+    form.setters[spec.key] = function (v) { input.value = v; };
   }
 
-  function buildNumber(spec, id, row) {
+  function buildNumber(spec, id, row, form) {
     addLabel(spec, id, row);
     var input = el("input", "form-control " + sizeClass(spec, "sm"));
     input.type = "number";
@@ -155,18 +163,18 @@
       var ok = input.value.trim() !== "" && isFinite(n) &&
         (spec.min === undefined || n >= spec.min) && (spec.max === undefined || n <= spec.max);
       input.classList.toggle("is-invalid", !ok);
-      if (ok) { delete invalid[spec.key]; setDraft(spec.key, n); }
-      else { invalid[spec.key] = true; refreshButtons(); }
+      form.bad(spec.key, !ok);
+      if (ok) { form.change(spec.key, n); }
     });
     row.appendChild(input);
-    setters[spec.key] = function (v) {
+    form.setters[spec.key] = function (v) {
       input.value = v;
       input.classList.remove("is-invalid");
-      delete invalid[spec.key];
+      form.bad(spec.key, false);
     };
   }
 
-  function buildRange(spec, id, row) {
+  function buildRange(spec, id, row, form) {
     addLabel(spec, id, row);
     var wrap = el("div", "option-range " + sizeClass(spec, "md"));
     var input = el("input", "form-range");
@@ -180,15 +188,15 @@
     shown.htmlFor = id;
     input.addEventListener("input", function () {
       shown.textContent = input.value;
-      setDraft(spec.key, Number(input.value));
+      form.change(spec.key, Number(input.value));
     });
     wrap.appendChild(input);
     wrap.appendChild(shown);
     row.appendChild(wrap);
-    setters[spec.key] = function (v) { input.value = v; shown.textContent = v; };
+    form.setters[spec.key] = function (v) { input.value = v; shown.textContent = v; };
   }
 
-  function buildSelect(spec, id, row) {
+  function buildSelect(spec, id, row, form) {
     addLabel(spec, id, row);
     var choices = choicesOf(spec);
     var select = el("select", "form-select " + sizeClass(spec, "md"));
@@ -200,15 +208,15 @@
       select.appendChild(option);
     });
     select.addEventListener("change", function () {
-      setDraft(spec.key, choices[Number(select.value)].value);
+      form.change(spec.key, choices[Number(select.value)].value);
     });
     row.appendChild(select);
-    setters[spec.key] = function (v) {
+    form.setters[spec.key] = function (v) {
       choices.forEach(function (c, i) { if (same(c.value, v)) { select.value = String(i); } });
     };
   }
 
-  function buildRadio(spec, id, row) {
+  function buildRadio(spec, id, row, form) {
     var group = el("fieldset", "");
     group.appendChild(el("legend", "form-label", spec.label));
     var inputs = choicesOf(spec).map(function (c, i) {
@@ -218,7 +226,7 @@
       input.name = id;
       input.id = id + "-" + i;
       input.disabled = spec.readonly;
-      input.addEventListener("change", function () { if (input.checked) { setDraft(spec.key, c.value); } });
+      input.addEventListener("change", function () { if (input.checked) { form.change(spec.key, c.value); } });
       var label = el("label", "form-check-label", c.label);
       label.htmlFor = input.id;
       wrap.appendChild(input);
@@ -227,12 +235,12 @@
       return { input: input, value: c.value };
     });
     row.appendChild(group);
-    setters[spec.key] = function (v) {
+    form.setters[spec.key] = function (v) {
       inputs.forEach(function (r) { r.input.checked = same(r.value, v); });
     };
   }
 
-  function buildList(spec, id, row) {
+  function buildList(spec, id, row, form) {
     var heading = el("p", "form-label", spec.label);
     heading.id = id + "-label";
     row.appendChild(heading);
@@ -243,12 +251,12 @@
       var item = el("button", "list-group-item list-group-item-action", c.label);
       item.type = "button";
       item.disabled = spec.readonly;
-      item.addEventListener("click", function () { setters[spec.key](c.value); setDraft(spec.key, c.value); });
+      item.addEventListener("click", function () { form.setters[spec.key](c.value); form.change(spec.key, c.value); });
       list.appendChild(item);
       return { item: item, value: c.value };
     });
     row.appendChild(list);
-    setters[spec.key] = function (v) {
+    form.setters[spec.key] = function (v) {
       items.forEach(function (i) {
         var on = same(i.value, v);
         i.item.classList.toggle("active", on);
@@ -257,7 +265,7 @@
     };
   }
 
-  function buildButton(spec, id, row) {
+  function buildButton(spec, id, row, form) {
     var button = el("button", "btn btn-secondary btn-sm", spec.label);
     button.type = "button";
     button.id = id;
@@ -279,7 +287,7 @@
   function revert() {
     Object.keys(original).forEach(function (key) {
       draft[key] = original[key];
-      setters[key](original[key]);
+      form.setters[key](original[key]);
     });
     statusLine.textContent = "Changes discarded.";
     refreshButtons();
@@ -291,7 +299,7 @@
     specs.forEach(function (spec) {
       if (!spec.key || spec.readonly || spec["default"] === undefined) { return; }
       draft[spec.key] = spec["default"];
-      setters[spec.key](spec["default"]);
+      form.setters[spec.key](spec["default"]);
     });
     statusLine.textContent = "Defaults restored. Press Save to keep them.";
     refreshButtons();
@@ -332,32 +340,36 @@
     problems.classList.remove("d-none");
   }
 
-  function render(reply) {
-    var config = window.AppConfig.get();
-    specs = reply.options;
-    original = {};
-    draft = {};
-    invalid = {};
-    setters = {};
-    groupsBox.textContent = "";
-    showProblems(reply);
-    if (!config) { return; }
+  /* ---- drawing, shared with the Dashboard */
 
-    var bodies = {};
-    specs.forEach(function (spec, index) {
-      var name = spec.group || "Options";
-      if (!bodies[name]) {
-        var card = el("section", "card card-custom");
-        var header = el("div", "card-header");
-        header.appendChild(el("h2", "h6 card-header-title mb-0", name));
-        card.appendChild(header);
-        bodies[name] = el("div", "card-body");
-        card.appendChild(bodies[name]);
-        groupsBox.appendChild(card);
-      }
-      var id = "opt-" + (spec.key || "button-" + index);
+  function groupOf(spec) { return spec.group || "Options"; }
+
+  // Group names in the order options.json first uses them.
+  function groupNames(list) {
+    var names = [];
+    list.forEach(function (spec) {
+      if (names.indexOf(groupOf(spec)) === -1) { names.push(groupOf(spec)); }
+    });
+    return names;
+  }
+
+  // A short id for a group name: "Accessibility" -> "accessibility".
+  function slug(name) {
+    var s = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 30);
+    return s || "group";
+  }
+
+  /* Draws the controls of one group into `body`. Ids start with idPrefix so
+     a group can be drawn twice (Options page and Dashboard) without clashes.
+     With noButtons, Revert and Restore defaults are left out (they belong to
+     the Options page's Save). Returns the number of controls drawn. */
+  function drawGroup(list, name, body, aForm, idPrefix, config, noButtons) {
+    var drawn = 0;
+    list.forEach(function (spec, index) {
+      if (groupOf(spec) !== name || (noButtons && spec.control === "button")) { return; }
+      var id = idPrefix + (spec.key || "button-" + index);
       var row = el("div", "option-row");
-      BUILDERS[spec.control](spec, id, row);
+      BUILDERS[spec.control](spec, id, row, aForm);
       if (spec.help) {
         var help = el("small", "form-text", spec.help);
         help.id = id + "-help";
@@ -365,14 +377,106 @@
         var target = row.querySelector("input, select, textarea, .list-group, fieldset, button");
         if (target) { target.setAttribute("aria-describedby", help.id); }
       }
-      bodies[name].appendChild(row);
-      if (spec.key) {
-        var value = startValue(spec, config);
-        original[spec.key] = value;
-        draft[spec.key] = value;
-        setters[spec.key](value);
-      }
+      body.appendChild(row);
+      if (spec.key) { aForm.setters[spec.key](startValue(spec, config)); }
+      drawn += 1;
     });
+    return drawn;
+  }
+
+  /* A pin toggle for a group header. Shows whether the group is pinned and
+     flips it on click. */
+  function pinButton(name) {
+    var button = el("button", "pin-toggle");
+    button.type = "button";
+    var icon = el("i", "bi");
+    icon.setAttribute("aria-hidden", "true");
+    button.appendChild(icon);
+    function show() {
+      var on = window.AppPins ? window.AppPins.has("options-group", name) : false;
+      icon.className = "bi " + (on ? "bi-pin-angle-fill" : "bi-pin-angle");
+      button.classList.toggle("active", on);
+      button.setAttribute("aria-pressed", on ? "true" : "false");
+      var text = (on ? "Unpin " : "Pin ") + name + (on ? " from" : " to") + " the Dashboard";
+      button.title = text;
+      button.setAttribute("aria-label", text);
+    }
+    button.addEventListener("click", function () {
+      if (!window.AppPins) { return; }
+      window.AppPins.toggle("options-group", name).then(show, function (err) {
+        statusLine.textContent = "Not saved: " + err;
+      });
+    });
+    show();
+    return button;
+  }
+
+  function accordionItem(name) {
+    var id = slug(name);
+    var item = el("div", "accordion-item sortable-item");
+    item.setAttribute("data-sortable-id", id);
+    var header = el("h2", "accordion-header");
+    var handle = el("span", "sort-handle");
+    handle.setAttribute("role", "button");
+    handle.tabIndex = 0;
+    handle.setAttribute("aria-label", "Reorder the " + name + " group");
+    handle.title = "Drag to reorder, or press Up and Down";
+    var grip = el("i", "bi bi-grip-vertical");
+    grip.setAttribute("aria-hidden", "true");
+    handle.appendChild(grip);
+    var toggle = el("button", "accordion-button", name);
+    toggle.type = "button";
+    toggle.setAttribute("data-bs-toggle", "collapse");
+    toggle.setAttribute("data-bs-target", "#options-panel-" + id);
+    toggle.setAttribute("aria-expanded", "true");
+    toggle.setAttribute("aria-controls", "options-panel-" + id);
+    header.appendChild(handle);
+    header.appendChild(toggle);
+    header.appendChild(pinButton(name));
+    var panel = el("div", "accordion-collapse collapse show");
+    panel.id = "options-panel-" + id;
+    panel.setAttribute("data-panel-id", "options-" + id);
+    var body = el("div", "accordion-body");
+    panel.appendChild(body);
+    item.appendChild(header);
+    item.appendChild(panel);
+    return { item: item, body: body };
+  }
+
+  function render(reply) {
+    var config = window.AppConfig.get();
+    specs = reply.options;
+    original = {};
+    draft = {};
+    invalid = {};
+    form = {
+      setters: {},
+      change: setDraft,
+      bad: function (key, isBad) {
+        if (isBad) { invalid[key] = true; } else { delete invalid[key]; }
+        refreshButtons();
+      }
+    };
+    groupsBox.textContent = "";
+    showProblems(reply);
+    if (!config) { return; }
+
+    // A new list element each time: Sortable listens on the element itself.
+    var list = el("div", "accordion accordion-custom sortable-list options-accordion");
+    list.setAttribute("data-sortable", "options-groups");
+    groupNames(specs).forEach(function (name) {
+      var parts = accordionItem(name);
+      drawGroup(specs, name, parts.body, form, "opt-", config, false);
+      list.appendChild(parts.item);
+    });
+    specs.forEach(function (spec) {
+      if (!spec.key) { return; }
+      original[spec.key] = startValue(spec, config);
+      draft[spec.key] = original[spec.key];
+    });
+    groupsBox.appendChild(list);
+    window.AppLayout.sortable(list);
+    window.AppLayout.restoreCollapsed(list);
     statusLine.textContent = window.AppConfig.canSave() ? "" : "Saving is disabled; see the warning above.";
     refreshButtons();
     // search.js waits for this before jumping to a control on this page.
@@ -386,6 +490,16 @@
       problems.classList.remove("d-none");
     });
   }
+
+  /* Used by js/pins.js to draw a pinned group on the Dashboard. */
+  window.AppOptions = {
+    fetch: function () { return invoke("get_options"); },
+    groupNames: function (reply) { return groupNames(reply.options); },
+    drawGroup: function (reply, name, body, aForm, idPrefix) {
+      return drawGroup(reply.options, name, body, aForm, idPrefix, window.AppConfig.get(), true);
+    },
+    pinButton: pinButton
+  };
 
   saveButton.addEventListener("click", save);
   revertButton.addEventListener("click", revert);

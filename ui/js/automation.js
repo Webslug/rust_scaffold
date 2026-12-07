@@ -194,6 +194,10 @@
   function save(section, oldName, definition, card, errorBox) {
     errorBox.textContent = "";
     return invoke("automation_save", { section: section, oldName: oldName, definition: definition }).then(function (r) {
+      // A renamed entry keeps its Dashboard pin.
+      if (oldName && oldName !== definition.name && pinned(section, oldName) && window.AppPins) {
+        window.AppPins.rename("job", pinRef(section, oldName), pinRef(section, definition.name));
+      }
       apply(r);
       card.classList.add("d-none");
       say("Saved " + WORDS[section] + " \"" + definition.name + "\".");
@@ -258,6 +262,7 @@
     var d = view ? view.definition : null;
     var w = d ? d.watch : { type: "web_watch" };
     trig.oldName = view ? view.name : null;
+    editorPin("trigger", trig.oldName);
     $("trigger-name").value = d ? d.name : "";
     $("trigger-watch-type").value = w.type;
     var web = w.type === "web_watch";
@@ -387,6 +392,7 @@
     var d = view ? view.definition : null;
     var w = d ? d.when : { type: "daily", time: "08:00" };
     sched.oldName = view ? view.name : null;
+    editorPin("schedule", sched.oldName);
     $("schedule-name").value = d ? d.name : "";
     $("schedule-when").value = w.type;
     $("schedule-at").value = w.at || "";
@@ -450,6 +456,7 @@
   function openAction(view, host) {
     var d = view ? view.definition : null;
     act.oldName = view ? view.name : null;
+    editorPin("action", act.oldName);
     act.host = host || null;
     (host ? host.slot : act.home).appendChild(act.card);
     $("action-name").value = d ? d.name : "";
@@ -529,9 +536,31 @@
     return list.length ? "then: " + list.join(", ") : "starts no actions yet";
   }
 
+  // Pins name a job as "section:name" (js/pins.js).
+  function pinRef(section, name) { return section + ":" + name; }
+
+  /* The pin in an editor's header pins the entry being edited; a new entry
+     has nothing to pin until it is saved, so the pin is hidden then. */
+  function editorPin(section, name) {
+    var b = $(section + "-editor-pin");
+    if (!b) { return; }
+    b.classList.toggle("d-none", !name || !window.AppPins);
+    if (name && window.AppPins) { window.AppPins.wire(b, "job", pinRef(section, name), name); }
+  }
+
+  function pinned(section, name) {
+    return Boolean(window.AppPins && window.AppPins.has("job", pinRef(section, name)));
+  }
+
   function buttons(td, section, item, extra) {
     var row = el("div", "jobs-button-row");
     (extra || []).forEach(function (b) { row.appendChild(b); });
+    var on = pinned(section, item.name);
+    var pin = button(on ? "bi-pin-angle-fill" : "bi-pin-angle",
+      (on ? "Unpin " : "Pin ") + item.name + (on ? " from" : " to") + " the Dashboard", "pin");
+    pin.setAttribute("aria-pressed", on ? "true" : "false");
+    if (on) { pin.classList.add("active"); }
+    row.appendChild(pin);
     row.appendChild(button("bi-pencil", "Edit " + item.name, "edit", "Edit"));
     row.appendChild(button("bi-copy", "Duplicate " + item.name, "duplicate"));
     var del = button("bi-trash", "Delete " + item.name, "delete");
@@ -744,6 +773,7 @@
         }
         confirming = null;
         invoke("automation_delete", { section: section, name: name }).then(function (r) {
+          if (pinned(section, name)) { window.AppPins.toggle("job", pinRef(section, name)); }
           apply(r);
           say("Deleted " + what + ".");
         }, function (err) {
@@ -773,6 +803,14 @@
         break;
       case "inspect":
         window.JobsInspect.open(Number(tr.dataset.job));
+        break;
+      case "pin":
+        if (!window.AppPins) { return; }
+        var wasPinned = pinned(section, name);
+        window.AppPins.toggle("job", pinRef(section, name)).then(function () {
+          apply(reply);
+          say((wasPinned ? "Unpinned " : "Pinned ") + what + (wasPinned ? " from" : " to") + " the Dashboard.");
+        }, function (err) { say("Not saved: " + errorText(err) + "."); });
         break;
     }
   }
@@ -813,6 +851,8 @@
     say: say,
     apply: apply,
     open: openEntry,
+    find: find,
+    reply: function () { return reply; },
     showView: showView,
     onReply: function (fn) { listeners.push(fn); fn(reply); },
     when: when,

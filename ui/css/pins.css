@@ -1,0 +1,104 @@
+/* ==========================================================================
+   Pins: the pin toggle on Options groups and the pinned cards on the
+   Dashboard (js/pins.js). Flat like the rest of the app.
+   ========================================================================== */
+
+.dashboard-pins {
+  margin-bottom: var(--space-3);
+}
+
+.pins-empty {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  color: var(--text-muted);
+}
+
+/* The pin button sits at the end of a header, styled like the grip. */
+.pin-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  align-self: stretch;
+  width: 3rem;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.pin-toggle:hover {
+  color: var(--accent-text);
+  background-color: var(--accent-soft);
+}
+
+.pin-toggle.active {
+  color: var(--accent-text);
+}
+
+/* In a card header the title takes the room between grip and pin. */
+.pin-card .card-header .card-header-title {
+  flex: 1 1 auto;
+}
+
+.pin-status {
+  min-height: 1.25rem;
+  margin: 0;
+  padding: 0 var(--space-4) var(--space-2);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+/* Job cards: facts, then Fire now / Run and Edit. */
+.pin-job-line {
+  overflow-wrap: anywhere;
+}
+
+.pin-job-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+/* Editor headers with a pin in the top right corner. The padding moves
+   from the header to the title, so the header keeps its old height
+   (.card-custom raises this above cards.css's header padding). */
+.card-custom .card-header.pin-header {
+  display: flex;
+  align-items: stretch;
+  padding: 0;
+}
+
+.card-custom .pin-header .card-header-title {
+  flex: 1 1 auto;
+  padding: var(--space-3) var(--space-4);
+}
+
+/* A pinned Jobs section: one line per entry, Edit on the right. */
+.pin-section-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.pin-section-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+}
+
+.pin-section-row + .pin-section-row {
+  border-top: 1px solid var(--border);
+}
+
+.pin-section-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

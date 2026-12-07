@@ -101,16 +101,22 @@
     if (size) { size.textContent = config.width + " x " + config.height; }
   }
 
-  function setupSortables() {
-    document.querySelectorAll("[data-sortable]").forEach(function (list) {
-      var key = list.getAttribute("data-sortable");
-      var sorter = window.Sortable.init(list, function (listId, ids) {
-        config.order[listId] = ids;
-        save();
-      });
-      if (config.order[key]) { sorter.apply(config.order[key]); }
-      sorters[key] = sorter;
+  /* Makes one list sortable and puts back its saved order. The order is
+     kept in config.order under the list's data-sortable name, unless
+     onOrder is given, in which case that function stores it instead. */
+  function makeSortable(list, onOrder) {
+    var key = list.getAttribute("data-sortable");
+    var sorter = window.Sortable.init(list, onOrder || function (listId, ids) {
+      config.order[listId] = ids;
+      save();
     });
+    if (!onOrder && config.order[key]) { sorter.apply(config.order[key]); }
+    sorters[key] = sorter;
+    return sorter;
+  }
+
+  function setupSortables() {
+    document.querySelectorAll("[data-sortable]").forEach(function (list) { makeSortable(list); });
   }
 
   document.querySelectorAll("[data-reset-sortable]").forEach(function (button) {
@@ -127,12 +133,12 @@
      before the window is shown, so there is no animation or flash. Opening
      or closing a panel adds or removes only its own id, so ids this page
      does not know about are left alone. */
-  function setupAccordions() {
-    document.querySelectorAll("[data-panel-id]").forEach(function (panel) {
+  function setupAccordions(root) {
+    (root || document).querySelectorAll("[data-panel-id]").forEach(function (panel) {
       var id = panel.getAttribute("data-panel-id");
       if (config.collapsed.indexOf(id) === -1) { return; }
       panel.classList.remove("show");
-      var button = document.querySelector('[data-bs-target="#' + panel.id + '"]');
+      var button = (root || document).querySelector('[data-bs-target="#' + panel.id + '"]');
       if (button) {
         button.classList.add("collapsed");
         button.setAttribute("aria-expanded", "false");
@@ -229,6 +235,14 @@
     }
   };
 
+  /* For lists and accordions a script draws after start-up (the Options
+     groups, the Dashboard pins). Give each redraw a new list element:
+     Sortable attaches its listeners to the element itself. */
+  window.AppLayout = {
+    sortable: makeSortable,
+    restoreCollapsed: setupAccordions
+  };
+
   titleButton.addEventListener("click", toggleTitlebar);
   document.getElementById("btn-title-reveal").addEventListener("click", toggleTitlebar);
 
@@ -254,6 +268,8 @@
     renderInfo();
     setupSortables();
     setupAccordions();
+    // Scripts that draw from the config (pins.js) start here.
+    document.dispatchEvent(new CustomEvent("config:loaded"));
     if (WARNINGS[reply.status]) {
       warning.textContent = WARNINGS[reply.status];
       warning.classList.remove("d-none");
