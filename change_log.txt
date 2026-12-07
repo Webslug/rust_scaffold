@@ -8,6 +8,7 @@ AGENTS.md and docs/AGENTS_OLD.bak.
 
 7 December 2026 (version 0.2.8, built into dist/)
 --------------------------------------------------
+- Kim reported run.sh not launching the app. Not reproduced: run.sh and the binary launched 11 of 11 times from Claude's shell. Her start_minimised setting (app starts hidden in the tray) was switched off, backup in backup/. Recorded in AGENTS.md.
 - Dashboard pins, step 1 and 2 of the plan Kim approved: anything pinned is kept in config.json ("pins", checked in Rust) and shown as cards at the top of the Dashboard, dragged to reorder, unpinned with the pin on the card.
 - Options groups are now an accordion: open and close them (remembered), drag a group by its grip to reorder (remembered), Reset group order. Each group has a pin button; a pinned group shows its real controls on the Dashboard, and they save the moment they change (no Save button).
 - options.js builders now take a form object, so the Options page and the Dashboard draw controls with the same code. New js/pins.js (pin list, Dashboard cards, AppPins.register for new pin types), css/pins.css. app.js: AppLayout.sortable and restoreCollapsed for lists drawn after start-up, and a config:loaded event.

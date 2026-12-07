@@ -38,7 +38,9 @@ if [ "${XDG_SESSION_TYPE:-}" = "x11" ] && ! pgrep -x picom >/dev/null; then
   fi
 fi
 
-# Start the app detached from the terminal with its output discarded, then
-# return the prompt at once. Closing the terminal does not close the app.
-nohup "$BIN" >/dev/null 2>&1 &
+# Start the app in its own session (setsid) with its output discarded, then
+# return at once. Closing the terminal does not close the app: nohup alone is
+# not enough, because "Execute in Terminal" in a file manager closes the
+# terminal when this script ends and hangs up everything left in its session.
+setsid nohup "$BIN" >/dev/null 2>&1 &
 disown
